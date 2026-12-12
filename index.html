@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="config.js"></script>
+  <script> 
+    if (window.MAINTENANCE_MODE && !location.search.includes('preview=1')) {
+      location.replace('maintenance.html');
+    }
+  </script>
+  <title data-i18n="meta.title">Zapret Lite 0.2.0 — Свободный интернет без замедлений</title>
+
+  <!-- SEO & OpenGraph -->
+  <meta name="description"
+    content="Zapret Lite 0.2.0 Obsidian Edition — минималистичный клиент для обхода DPI-блокировок YouTube, Discord и Telegram на базе драйвера WinDivert. 0 ms пинга, живые 3D-фоны и открытое JS API." />
+  <meta name="keywords"
+    content="zapret lite, zapret lite 0.2.0, zapret gui, обход блокировок, youtube 4k, discord rtc, telegram mtproto, windivert, dpi bypass, windows" />
+  <meta name="author" content="lomka" />
+
+  <meta property="og:title" content="Zapret Lite 0.2.0 — Свободный интернет без замедлений" />
+  <meta property="og:description"
+    content="Сверхлегкий клиент обхода DPI в стиле Obsidian Monochrome. YouTube 4K, Discord Voice, встроенный Telegram MTProto WSS и умный автоподбор стратегий." />
+  <meta property="og:image" content="assets/icon.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#060709" />
+
+  <!-- Иконки -->
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+
+  <!-- Опциональные шрифты с безопасным неблокирующим display=swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Деликатный монохромный звездный фон -->
+  <canvas id="hero-bg-canvas" class="hero-bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-obsidian-halo" aria-hidden="true"></div>
+
+  <!-- ШАПКА САЙТА (FROSTED OBSIDIAN BAR) -->
+  <header id="site-header" class="site-header">
+    <div class="header-container">
+      <a href="#hero" class="brand-logo">
+        <img src="assets/icon.png" alt="Zapret Lite" class="brand-icon" />
+        <span class="brand-title">ZAPRET LITE</span>
+        <span id="header-version-badge" class="brand-badge">v0.2.0</span>
+      </a>
+
+      <!-- Основная навигация -->
+      <nav class="nav-menu" aria-label="Основная навигация">
+        <a href="#whats-new" class="nav-link" data-i18n="nav.whatsNew">Новое в 0.2.0</a>
+        <a href="#features" class="nav-link" data-i18n="nav.features">Возможности</a>
+        <a href="#comparison" class="nav-link" data-i18n="nav.comparison">Преимущества</a>
+        <a href="#how-it-works" class="nav-link" data-i18n="nav.howItWorks">Как начать</a>
+        <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
+      </nav>
+
+      <!-- Правые действия -->
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Выбор языка">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <a id="header-download-btn"
+          href="https://github.com/MorzhPetya/zapret-lite/releases/download/v0.2.0/Zapret.Lite_0.2.0_x64-setup.exe"
+          class="btn btn-sm btn-white download-trigger" target="_blank" rel="noopener">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          <span data-i18n="nav.download">Скачать</span>
+        </a>
+
+        <button id="mobile-menu-btn" class="mobile-toggle" type="button" aria-label="Меню">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное выдвижное меню -->
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div class="mobile-lang-row">
+        <span class="mobile-lang-label" data-i18n="nav.langLabel">Язык:</span>
+        <div class="lang-switch" role="group" aria-label="Выбор языка">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+      <a href="#whats-new" class="mobile-nav-link" data-i18n="nav.whatsNew">Новое в 0.2.0</a>
+      <a href="#features" class="mobile-nav-link" data-i18n="nav.features">Возможности</a>
+      <a href="#comparison" class="mobile-nav-link" data-i18n="nav.comparison">Преимущества</a>
+      <a href="#how-it-works" class="mobile-nav-link" data-i18n="nav.howItWorks">Как начать</a>
+      <a href="#faq" class="mobile-nav-link" data-i18n="nav.faq">FAQ</a>
+      <a id="mobile-download-btn"
+        href="https://github.com/MorzhPetya/zapret-lite/releases/download/v0.2.0/Zapret.Lite_0.2.0_x64-setup.exe"
+        class="mobile-nav-link mobile-nav-primary download-trigger" target="_blank" rel="noopener"
+        data-i18n="nav.downloadMobile">Скачать установщик v0.2.0 (.exe)</a>
+      <a href="https://github.com/MorzhPetya/zapret-lite/releases/latest" target="_blank" rel="noopener"
+        class="mobile-nav-link" data-i18n="nav.github">Релизы на GitHub</a>
+      <a href="https://discord.gg/MdJNc6dH2G" target="_blank" rel="noopener"
+        class="mobile-nav-link mobile-nav-discord">
+        <img src="assets/discord.png" alt="Discord" class="nav-discord-icon" />
+        <span data-i18n="nav.discordCommunity">Сообщество Discord</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION (APPLE KEYNOTE OBSIDIAN STYLE) -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-stage">
+        <div class="hero-intro">
+          <div id="hero-version-pill" class="hero-badge">
+            <span class="badge-dot"></span>
+            <span class="badge-text" data-i18n="hero.badge">Zapret Lite 0.2.0 • Obsidian Edition • Windows 10 / 11</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n-html="hero.title">
+            Свободный интернет.<br /><span class="silver-gradient">Без замедлений.</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n-html="hero.subtitle">
+            Минималистичный клиент обхода DPI на базе драйвера <strong>WinDivert</strong>.
+            YouTube 4K, Discord Voice и Telegram MTProto WSS на полной скорости провайдера — в новом чёрно-белом стеклянном дизайне.
+          </p>
+
+          <div class="hero-cta-group">
+            <a id="hero-download-btn"
+              href="https://github.com/MorzhPetya/zapret-lite/releases/download/v0.2.0/Zapret.Lite_0.2.0_x64-setup.exe"
+              class="btn btn-lg btn-white download-trigger" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              <div class="btn-text-wrap">
+                <span class="btn-main-label" data-i18n="hero.downloadExe">Скачать для Windows</span>
+                <span id="hero-download-meta" class="btn-sub-label" data-i18n="hero.downloadSub">v0.2.0 • Установщик .exe • 5.7 МБ</span>
+              </div>
+            </a>
+
+            <a id="hero-github-btn" href="https://github.com/MorzhPetya/zapret-lite/releases/latest" target="_blank"
+              rel="noopener" class="btn btn-lg btn-glass">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              <span class="btn-main-label" data-i18n="hero.githubBtn">Релизы на GitHub</span>
+            </a>
+          </div>
+
+          <!-- Минималистичная строка фактов -->
+          <div class="hero-trust-row">
+            <div class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+              <span data-i18n="hero.trustPing">0 ms пинга</span>
+            </div>
+            <span class="trust-sep" aria-hidden="true">•</span>
+            <div class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <rect x="9" y="9" width="6" height="6" />
+              </svg>
+              <span data-i18n="hero.trustRam">&lt; 30 МБ RAM</span>
+            </div>
+            <span class="trust-sep" aria-hidden="true">•</span>
+            <div class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span data-i18n="hero.trustFree">100% Бесплатно</span>
+            </div>
+            <span class="trust-sep" aria-hidden="true">•</span>
+            <div id="gh-downloads-stat" class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+              <span id="gh-downloads-count" data-i18n="hero.autoUpdates">Автообновления GitHub</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ИНТЕРАКТИВНЫЙ МАКЕТ ПРИЛОЖЕНИЯ V0.2.0 OBSIDIAN MONOCHROME -->
+        <div id="app-mockup-showcase" class="hero-mockup-wrapper">
+          <div id="mockup-window" class="mockup-window" data-theme="monochrome">
+            <div class="mockup-ambient-glow" aria-hidden="true"></div>
+
+            <!-- Верхние кастомные кнопки управления окном (v0.2.0) -->
+            <div class="mockup-window-topbar">
+              <div class="mockup-topbar-mobile-brand">
+                <img src="assets/icon.png" alt="Zapret Lite" class="mockup-icon-mini" />
+                <span>Zapret Lite</span>
+                <span class="mockup-ver-tag">v0.2.0</span>
+              </div>
+              <div class="mockup-window-controls">
+                <button id="mockup-zen-btn" type="button" class="win-ctrl-btn" title="Zen Mode" aria-label="Zen Mode">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1.5 8s2.5-4.5 6.5-4.5 6.5 4.5 6.5 4.5-2.5 4.5-6.5 4.5-6.5-4.5-6.5-4.5z" />
+                    <circle cx="8" cy="8" r="2.2" />
+                  </svg>
+                </button>
+                <span class="win-ctrl-btn" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <line x1="2" y1="6" x2="10" y2="6" />
+                  </svg>
+                </span>
+                <span class="win-ctrl-btn" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+                    <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Тело окна: Сайдбар + Экраны -->
+            <div class="mockup-body">
+              <!-- Стеклянный сайдбар с белой Liquid Pill -->
+              <aside class="mockup-sidebar">
+                <div class="mockup-brand-card">
+                  <div class="mockup-logo-wrap">
+                    <img src="assets/icon.png" alt="Zapret Lite" class="mockup-icon" />
+                  </div>
+                  <div class="mockup-brand-meta">
+                    <span class="mockup-app-name">Zapret Lite</span>
+                    <span id="mockup-ver-badge" class="mockup-ver-tag">v0.2.0</span>
+                  </div>
+                </div>
+
+                <div class="mockup-divider"></div>
+
+                <div class="mockup-nav-list">
+                  <div id="mockup-nav-pill" class="mockup-nav-pill"></div>
+
+                  <button type="button" class="mockup-nav-btn active" data-mockup-tab="main">
+                    <svg class="mockup-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                      <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                    <span data-i18n="mockup.tabMain">Главная</span>
+                  </button>
+
+                  <button type="button" class="mockup-nav-btn" data-mockup-tab="telegram">
+                    <svg class="mockup-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="22" y1="2" x2="11" y2="13" />
+                      <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                    <span data-i18n="mockup.tabTelegram">Telegram</span>
+                  </button>
+
+                  <button type="button" class="mockup-nav-btn" data-mockup-tab="style">
+                    <svg class="mockup-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                      <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                      <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                      <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                      <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                    </svg>
+                    <span data-i18n="mockup.tabStyle">Стиль</span>
+                  </button>
+
+                  <button type="button" class="mockup-nav-btn" data-mockup-tab="api">
+                    <svg class="mockup-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6" />
+                      <polyline points="8 6 2 12 8 18" />
+                      <line x1="14" y1="4" x2="10" y2="20" />
+                    </svg>
+                    <span data-i18n="mockup.tabApi">API</span>
+                    <span class="mockup-nav-ver">0.2.1</span>
+                  </button>
+                </div>
+
+                <div class="mockup-sidebar-hint" data-i18n="mockup.interactiveHint">Кликай по вкладкам</div>
+              </aside>
+
+              <!-- Правая рабочая область экранов -->
+              <div class="mockup-stage">
+                <!-- ЭКРАН 1: ГЛАВНАЯ -->
+                <div class="mockup-panel active" data-panel="main">
+                  <!-- Мульти-сервисный пинг (левый верхний угол как в v0.2.0) -->
+                  <button id="mockup-ping-pill" type="button" class="mockup-ping-pill" title="Обновить пинг">
+                    <span class="ping-entry">
+                      <span class="ping-dot-svc"></span>
+                      <span class="ping-name">YouTube</span>
+                      <span id="m-ping-yt" class="ping-val">16 ms</span>
+                    </span>
+                    <span class="ping-sep"></span>
+                    <span class="ping-entry">
+                      <span class="ping-dot-svc"></span>
+                      <span class="ping-name">Discord</span>
+                      <span id="m-ping-dc" class="ping-val">22 ms</span>
+                    </span>
+                    <span class="ping-sep"></span>
+                    <span class="ping-entry">
+                      <span class="ping-dot-svc"></span>
+                      <span class="ping-name">CF</span>
+                      <span id="m-ping-cf" class="ping-val">14 ms</span>
+                    </span>
+                  </button>
+
+                  <!-- Монохромный белый реактор питания -->
+                  <div class="mockup-reactor-center">
+                    <div id="mockup-reactor-wrap" class="mockup-reactor-area active">
+                      <div class="mockup-pulse-ring r1"></div>
+                      <div class="mockup-pulse-ring r2"></div>
+                      <svg class="mockup-ring-svg" viewBox="0 0 140 140">
+                        <circle class="m-ring-track" cx="70" cy="70" r="61" />
+                        <circle class="m-ring-ticks" cx="70" cy="70" r="66" />
+                        <circle class="m-ring-progress" cx="70" cy="70" r="61" />
+                      </svg>
+                      <button id="mockup-power-btn" type="button" class="mockup-power-btn" aria-label="Power Toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                          <path d="M12 2v10M18.36 6.64A9 9 0 1 1 5.64 6.64" stroke-linecap="round" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div id="mockup-status-chip" class="mockup-status-line active">
+                      <span class="status-live-dot"></span>
+                      <span id="mockup-status-text" class="status-title" data-i18n="mockup.statusOn">Запущен • WinDivert активен</span>
+                    </div>
+
+                    <div id="mockup-timer-badge" class="mockup-timer-badge">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                      <span id="mockup-session-timer">00:00:18</span>
+                    </div>
+                  </div>
+
+                  <!-- Автовыбор и сохранённая стратегия -->
+                  <div class="mockup-bottom-controls">
+                    <label class="mockup-auto-row">
+                      <input type="checkbox" id="mockup-auto-toggle" checked />
+                      <span class="mockup-switch-track"><span class="mockup-switch-thumb"></span></span>
+                      <div class="mockup-auto-text">
+                        <span class="mockup-auto-title" data-i18n="mockup.autoLabel">Автоматический выбор способа</span>
+                        <span class="mockup-auto-sub" data-i18n="mockup.autoSub">ALT v10 • Auto-Selected</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- ЭКРАН 2: TELEGRAM MTPROTO WSS -->
+                <div class="mockup-panel" data-panel="telegram">
+                  <div class="mockup-subpanel-head">
+                    <span class="mockup-panel-kicker">MTPROTO OVER WEBSOCKETS</span>
+                    <h4 class="mockup-panel-heading" data-i18n="mockup.tgHeading">Встроенный туннель Telegram</h4>
+                  </div>
+
+                  <div class="mockup-tg-orb">
+                    <div class="mockup-tg-ring"></div>
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                      <path d="M2.5 11.5L21.5 3L13 22L10 14.5L2.5 11.5Z" />
+                    </svg>
+                  </div>
+
+                  <div class="mockup-status-line active">
+                    <span class="status-live-dot"></span>
+                    <span class="status-title" data-i18n="mockup.tgStatus">Туннель активен • 127.0.0.1:1443</span>
+                  </div>
+
+                  <div class="mockup-tg-route">
+                    <div class="tg-route-top">
+                      <span data-i18n="mockup.tgRouteLabel">МАРШРУТ ОБХОДА</span>
+                      <span class="tg-route-badge">WSS TLS</span>
+                    </div>
+                    <div class="tg-route-nodes">
+                      <div class="tg-node">
+                        <span class="tg-node-box">TG</span>
+                        <span class="tg-node-lbl">Telegram</span>
+                      </div>
+                      <div class="tg-connector"><span class="tg-pulse p1"></span></div>
+                      <div class="tg-node">
+                        <span class="tg-node-box">:1443</span>
+                        <span class="tg-node-lbl">127.0.0.1</span>
+                      </div>
+                      <div class="tg-connector"><span class="tg-pulse p2"></span></div>
+                      <div class="tg-node">
+                        <span class="tg-node-box">WSS</span>
+                        <span class="tg-node-lbl">Cloudflare</span>
+                      </div>
+                      <div class="tg-connector"><span class="tg-pulse p3"></span></div>
+                      <div class="tg-node">
+                        <span class="tg-node-box">DC</span>
+                        <span class="tg-node-lbl">Сервер DC</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ЭКРАН 3: СТИЛЬ И 3D-ЭФФЕКТЫ -->
+                <div class="mockup-panel" data-panel="style">
+                  <div class="mockup-subpanel-head">
+                    <span class="mockup-panel-kicker" data-i18n="mockup.styleKicker">ПЕРСОНАЛИЗАЦИЯ</span>
+                    <h4 class="mockup-panel-heading" data-i18n="mockup.styleHeading">5 тем и живые 3D-фоны</h4>
+                  </div>
+
+                  <div class="mockup-themes-grid">
+                    <button type="button" class="mockup-theme-card active" data-theme="monochrome">
+                      <span class="theme-swatch-circle sw-mono"></span>
+                      <span class="theme-card-name">Obsidian</span>
+                      <span class="theme-card-tag">Ч/Б</span>
+                    </button>
+                    <button type="button" class="mockup-theme-card" data-theme="cyber">
+                      <span class="theme-swatch-circle sw-cyber"></span>
+                      <span class="theme-card-name">Cyber Neon</span>
+                      <span class="theme-card-tag">NEON</span>
+                    </button>
+                    <button type="button" class="mockup-theme-card" data-theme="violet">
+                      <span class="theme-swatch-circle sw-violet"></span>
+                      <span class="theme-card-name">Violet</span>
+                      <span class="theme-card-tag">GLOW</span>
+                    </button>
+                    <button type="button" class="mockup-theme-card" data-theme="emerald">
+                      <span class="theme-swatch-circle sw-emerald"></span>
+                      <span class="theme-card-name">Emerald</span>
+                      <span class="theme-card-tag">MATRIX</span>
+                    </button>
+                    <button type="button" class="mockup-theme-card" data-theme="frost">
+                      <span class="theme-swatch-circle sw-frost"></span>
+                      <span class="theme-card-name">Frost Silver</span>
+                      <span class="theme-card-tag">CHROME</span>
+                    </button>
+                  </div>
+
+                  <div class="mockup-bg-chips">
+                    <span class="mockup-bg-chip active" data-i18n="mockup.bgTesseract">Тессеракт 3D</span>
+                    <span class="mockup-bg-chip" data-i18n="mockup.bgBlackhole">Чёрная дыра 3D</span>
+                    <span class="mockup-bg-chip" data-i18n="mockup.bgDots">Звёздная пыль</span>
+                    <span class="mockup-bg-chip">3D Tilt FX</span>
+                  </div>
+                </div>
+
+                <!-- ЭКРАН 4: ОТКРЫТОЕ API & МОДЫ -->
+                <div class="mockup-panel" data-panel="api">
+                  <div class="mockup-subpanel-head">
+                    <span class="mockup-panel-kicker">window.zapretlite</span>
+                    <h4 class="mockup-panel-heading" data-i18n="mockup.apiHeading">JS Моды и встроенная Вики</h4>
+                    <div class="mockup-wip-pill">
+                      <span class="mockup-wip-dot"></span>
+                      <span data-i18n="mockup.apiSoon">В разработке · Релиз в v0.2.1</span>
+                    </div>
+                  </div>
+
+                  <div class="mockup-code-box">
+                    <div class="mockup-code-top">
+                      <span><i class="code-dot"></i>discord_monitor.js</span>
+                      <span class="code-wiki-chip" data-i18n="mockup.apiWiki">Вики / Документация</span>
+                    </div>
+                    <pre class="mockup-code-pre"><code>zapretlite.ui.registerSettingToggle({
+  id: "discord_ping",
+  title: "Мониторинг Discord",
+  onChange: async (on) =&gt; {
+    const ms = await zapretlite.network.ping("discord.com");
+    zapretlite.ui.showToast(`Discord: ${ms} мс`, "success");
+  }
+});</code></pre>
+                  </div>
+
+                  <label class="mockup-mod-row">
+                    <div class="mockup-mod-meta">
+                      <span class="mockup-mod-file">discord_monitor.js</span>
+                      <span class="mockup-mod-state" data-i18n="mockup.apiModState">Активен • Песочница</span>
+                    </div>
+                    <input type="checkbox" checked />
+                    <span class="mockup-switch-track"><span class="mockup-switch-thumb"></span></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПОКАЗАТЕЛИ / МЕТРИКИ -->
+    <section class="metrics-strip">
+      <div class="container metrics-grid reveal">
+        <div class="metric-card">
+          <div class="metric-value">0%</div>
+          <div class="metric-label" data-i18n="metrics.loss">Потери пропускной способности</div>
+          <p class="metric-desc" data-i18n="metrics.lossDesc">Трафик идёт напрямую к серверам без сторонних узлов</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">&lt; 30 МБ</div>
+          <div class="metric-label" data-i18n="metrics.ram">Оперативной памяти</div>
+          <p class="metric-desc" data-i18n="metrics.ramDesc">Нативное ядро Tauri + Rust почти не нагружает систему</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">4K 60FPS</div>
+          <div class="metric-label" data-i18n="metrics.yt">Плавный просмотр YouTube</div>
+          <p class="metric-desc" data-i18n="metrics.ytDesc">Мгновенный отклик googlevideo без буферизации</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">0 ms</div>
+          <div class="metric-label" data-i18n="metrics.ping">Дополнительного пинга</div>
+          <p class="metric-desc" data-i18n="metrics.pingDesc">Идеально для онлайн-игр и голосовых комнат Discord</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO GRID: ЧТО НОВОГО В V0.2.0 -->
+    <section id="whats-new" class="section-bento">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="bento.tag">РЕЛИЗ 0.2.0</span>
+          <h2 class="section-title" data-i18n="bento.title">Дизайн и технологии нового поколения</h2>
+          <p class="section-subtitle" data-i18n="bento.subtitle">
+            Каждая деталь Zapret Lite 0.2.0 переработана с нуля: от чёрно-белой стеклянной эстетики до живых 3D-шейдеров и собственного API.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Карточка 1 (Широкая): Obsidian Monochrome & 5 тем -->
+          <div class="bento-card bento-wide reveal">
+            <div class="bento-content">
+              <span class="bento-eyebrow" data-i18n="bento.c1Tag">ИНТЕРФЕЙС</span>
+              <h3 class="bento-title" data-i18n="bento.c1Title">Obsidian Monochrome &amp; 5 тем</h3>
+              <p class="bento-desc" data-i18n="bento.c1Desc">
+                Безрамочное чёрное стекло с плавающей пилюлей навигации, режимом чистого фона Zen Mode и физикой наклона 3D Tilt FX. Переключайте стиль в один клик.
+              </p>
+              <div class="bento-pills-row">
+                <span class="bento-pill">Obsidian Ч/Б</span>
+                <span class="bento-pill">Cyber Neon</span>
+                <span class="bento-pill">Midnight Violet</span>
+                <span class="bento-pill">Emerald</span>
+                <span class="bento-pill">Frost Silver</span>
+              </div>
+            </div>
+            <div class="bento-visual bento-visual-themes" aria-hidden="true">
+              <div class="mini-swatch-stack">
+                <span class="mini-swatch sw-mono"></span>
+                <span class="mini-swatch sw-cyber"></span>
+                <span class="mini-swatch sw-violet"></span>
+                <span class="mini-swatch sw-emerald"></span>
+                <span class="mini-swatch sw-frost"></span>
+              </div>
+              <div class="mini-zen-badge">Zen Mode • 3D Tilt FX</div>
+            </div>
+          </div>
+
+          <!-- Карточка 2: Живые 3D WebGL-фоны -->
+          <div class="bento-card reveal">
+            <div class="bento-content">
+              <span class="bento-eyebrow" data-i18n="bento.c2Tag">GPU ШЕЙДЕРЫ</span>
+              <h3 class="bento-title" data-i18n="bento.c2Title">Живые 3D-фоны</h3>
+              <p class="bento-desc" data-i18n="bento.c2Desc">
+                Аппаратно-ускоренные WebGL-сцены прямо в окне клиента: «Тессеракт 3D», «Чёрная дыра 3D», «Звёздная пыль» и «Треугольники».
+              </p>
+            </div>
+            <div class="bento-visual bento-visual-webgl" aria-hidden="true">
+              <svg class="tesseract-wire" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+                <polygon points="50,12 85,30 85,70 50,88 15,70 15,30" opacity="0.7" />
+                <polygon points="50,28 70,39 70,61 50,72 30,61 30,39" opacity="0.95" />
+                <line x1="50" y1="12" x2="50" y2="28" opacity="0.45" />
+                <line x1="85" y1="30" x2="70" y2="39" opacity="0.45" />
+                <line x1="85" y1="70" x2="70" y2="61" opacity="0.45" />
+                <line x1="50" y1="88" x2="50" y2="72" opacity="0.45" />
+                <line x1="15" y1="70" x2="30" y2="61" opacity="0.45" />
+                <line x1="15" y1="30" x2="30" y2="39" opacity="0.45" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Карточка 3: Открытое API & Вики -->
+          <div class="bento-card bento-card-wip reveal">
+            <!-- Диагональная лента -->
+            <div class="bento-ribbon" aria-hidden="true">
+              <span data-i18n="bento.c3Ribbon">СКОРО · v0.2.1</span>
+            </div>
+
+            <div class="bento-content">
+              <span class="bento-eyebrow" data-i18n="bento.c3Tag">РАСШИРЯЕМОСТЬ</span>
+              <h3 class="bento-title" data-i18n="bento.c3Title">Открытое API &amp; Вики</h3>
+              <p class="bento-desc" data-i18n="bento.c3Desc">
+                Создавайте свои кнопки, тумблеры в Настройки и сетевые мониторы на JavaScript через window.zapretlite со встроенной документацией.
+              </p>
+            </div>
+            <div class="bento-visual bento-visual-code" aria-hidden="true">
+              <code>zapretlite.ui.registerButton({ ... })</code>
+            </div>
+          </div>
+
+          <!-- Карточка 4 (Широкая): Умный автоподбор и Мульти-пинг -->
+          <div class="bento-card bento-wide reveal">
+            <div class="bento-content">
+              <span class="bento-eyebrow" data-i18n="bento.c4Tag">АВТОМАТИЗАЦИЯ</span>
+              <h3 class="bento-title" data-i18n="bento.c4Title">Умный автоподбор и Мульти-пинг</h3>
+              <p class="bento-desc" data-i18n="bento.c4Desc">
+                Автовыбор сам тестирует пресеты под вашего провайдера и запоминает лучший способ, а верхний HUD мгновенно замеряет пинг до YouTube, Discord и Cloudflare.
+              </p>
+            </div>
+            <div class="bento-visual bento-visual-telemetry" aria-hidden="true">
+              <div class="telemetry-row">
+                <span>YouTube 4K</span>
+                <span class="telemetry-bar"><i style="width: 88%"></i></span>
+                <span class="telemetry-ms">16 ms</span>
+              </div>
+              <div class="telemetry-row">
+                <span>Discord RTC</span>
+                <span class="telemetry-bar"><i style="width: 82%"></i></span>
+                <span class="telemetry-ms">22 ms</span>
+              </div>
+              <div class="telemetry-row">
+                <span>Cloudflare</span>
+                <span class="telemetry-bar"><i style="width: 94%"></i></span>
+                <span class="telemetry-ms">14 ms</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Карточка 5: Telegram MTProto over WSS -->
+          <div class="bento-card bento-card-wip bento-card-fix reveal">
+            <!-- Диагональная лента в стиле верхней карточки -->
+            <div class="bento-ribbon bento-ribbon-fix" aria-hidden="true">
+              <span data-i18n="bento.c5Badge">НУЖЕН ФИКС</span>
+            </div>
+
+            <div class="bento-content">
+              <span class="bento-eyebrow" data-i18n="bento.c5Tag">ТУННЕЛЬ</span>
+              <h3 class="bento-title" data-i18n="bento.c5Title">Telegram MTProto WSS</h3>
+              <p class="bento-desc" data-i18n="bento.c5Desc">
+                Локальный прокси 127.0.0.1:1443 поверх защищённых WebSockets с живой картой маршрута и подключением в один клик.
+              </p>
+            </div>
+
+            <!-- Системное уведомление о техработах -->
+            <div class="bento-maintenance-callout" aria-hidden="true">
+              <svg class="maintenance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span class="maintenance-text" data-i18n="bento.c5Note">Туннель на паузе · Готовим патч</span>
+            </div>
+          </div>
+
+          <!-- Карточка 6: Про-консоль, Фиксы и Автообновления -->
+          <div class="bento-card reveal">
+            <div class="bento-content">
+              <span class="bento-eyebrow" data-i18n="bento.c6Tag">ИНСТРУМЕНТЫ</span>
+              <h3 class="bento-title" data-i18n="bento.c6Title">Консоль, Фиксы и OTA</h3>
+              <p class="bento-desc" data-i18n="bento.c6Desc">
+                Терминал логов с фильтрами, очистка кэша Discord, Hosts-фикс, Discord RPC, свои списки доменов и подписанные автообновления с GitHub.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОСНОВНЫЕ ВОЗМОЖНОСТИ -->
+    <section id="features" class="section-features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="features.tag">ВОЗМОЖНОСТИ</span>
+          <h2 class="section-title" data-i18n="features.title">Всё для быстрого и свободного интернета</h2>
+          <p class="section-subtitle" data-i18n="features.subtitle">
+            Zapret Lite устраняет замедления на пакетном уровне без туннелирования всего трафика через удалённые серверы.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="features.f1Title">YouTube без ограничений</h3>
+            <p class="feature-desc" data-i18n="features.f1Desc">
+              Локальная фрагментация TLS ClientHello обходит алгоритмы замедления ТСПУ. Видео в 1080p и 4K 60fps запускаются мгновенно.
+            </p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8" />
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="features.f2Title">Discord &amp; Голосовые каналы</h3>
+            <p class="feature-desc" data-i18n="features.f2Desc">
+              Стабильная работа Discord Gateway, голоса RTC и демонстрации экрана без обрывов и потерь пакетов, плюс инструмент очистки кэша.
+            </p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="features.f3Title">Ядро WinDivert &amp; Rust</h3>
+            <p class="feature-desc" data-i18n="features.f3Desc">
+              Работает напрямую с системным фильтром пакетов без виртуальных сетевых адаптеров. Чистый бэкенд на Rust и Tauri v2.
+            </p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="features.f4Title">Безопасно для игр</h3>
+            <p class="feature-desc" data-i18n="features.f4Desc">
+              Игровой трафик (CS2, Dota 2, Valorant) остаётся прямым. Никакого искусственного роста пинга или маршрутизации через Европу.
+            </p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6" />
+                <line x1="8" y1="12" x2="21" y2="12" />
+                <line x1="8" y1="18" x2="21" y2="18" />
+                <line x1="3" y1="6" x2="3.01" y2="6" />
+                <line x1="3" y1="12" x2="3.01" y2="12" />
+                <line x1="3" y1="18" x2="3.01" y2="18" />
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="features.f5Title">Списки Hostlist и IPSet</h3>
+            <p class="feature-desc" data-i18n="features.f5Desc">
+              Гибкие редакторы доменов, подсетей CIDR и исключений прямо в Настройках — управляйте правилами без правки текстовых файлов.
+            </p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="features.f6Title">Абсолютная приватность</h3>
+            <p class="feature-desc" data-i18n="features.f6Desc">
+              Никаких аккаунтов, телеметрии и скрытых фоновых служб. Приложение работает полностью автономно на вашем ПК.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СРАВНЕНИЕ (ZAPRET LITE VS VPN) -->
+    <section id="comparison" class="section-comparison">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="comparison.tag">ПОЧЕМУ НЕ VPN?</span>
+          <h2 class="section-title" data-i18n="comparison.title">Разница заметна с первой секунды</h2>
+          <p class="section-subtitle" data-i18n="comparison.subtitle">
+            Обычные VPN перенаправляют весь трафик через перегруженные серверы. Zapret Lite оставляет соединение прямым.
+          </p>
+        </div>
+
+        <div class="comparison-table-wrapper reveal">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th class="col-param" data-i18n="comparison.colParam">Критерий</th>
+                <th class="col-zapret">Zapret Lite 0.2.0</th>
+                <th class="col-vpn" data-i18n="comparison.colVpn">Обычный VPN</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="param-title" data-i18n="comparison.r1Param">Скорость загрузки</td>
+                <td class="val-zapret"><span class="check-icon">✓</span> <span data-i18n="comparison.r1Zapret">100% скорости вашего тарифа</span></td>
+                <td class="val-vpn"><span class="cross-icon">✕</span> <span data-i18n="comparison.r1Vpn">Падает в 2–5 раз из-за серверов</span></td>
+              </tr>
+              <tr>
+                <td class="param-title" data-i18n="comparison.r2Param">Пинг в играх и звонках</td>
+                <td class="val-zapret"><span class="check-icon">✓</span> <span data-i18n="comparison.r2Zapret">0 ms добавочной задержки</span></td>
+                <td class="val-vpn"><span class="cross-icon">✕</span> <span data-i18n="comparison.r2Vpn">Рост пинга (+40..150 ms)</span></td>
+              </tr>
+              <tr>
+                <td class="param-title" data-i18n="comparison.r3Param">Конфиденциальность</td>
+                <td class="val-zapret"><span class="check-icon">✓</span> <span data-i18n="comparison.r3Zapret">Прямое соединение без посредников</span></td>
+                <td class="val-vpn"><span class="cross-icon">✕</span> <span data-i18n="comparison.r3Vpn">Весь трафик проходит через владельца VPN</span></td>
+              </tr>
+              <tr>
+                <td class="param-title" data-i18n="comparison.r4Param">Потребление RAM</td>
+                <td class="val-zapret"><span class="check-icon">✓</span> <span data-i18n="comparison.r4Zapret">Менее 30 МБ</span></td>
+                <td class="val-vpn"><span class="cross-icon">✕</span> <span data-i18n="comparison.r4Vpn">150–400 МБ</span></td>
+              </tr>
+              <tr>
+                <td class="param-title" data-i18n="comparison.r5Param">Блокировки серверов</td>
+                <td class="val-zapret"><span class="check-icon">✓</span> <span data-i18n="comparison.r5Zapret">Сервер не используется</span></td>
+                <td class="val-vpn"><span class="cross-icon">✕</span> <span data-i18n="comparison.r5Vpn">Постоянные блокировки IP адресов</span></td>
+              </tr>
+              <tr>
+                <td class="param-title" data-i18n="comparison.r6Param">Стоимость</td>
+                <td class="val-zapret"><span class="check-icon">✓</span> <span data-i18n="comparison.r6Zapret">Бесплатно и открыто</span></td>
+                <td class="val-vpn"><span class="cross-icon">✕</span> <span data-i18n="comparison.r6Vpn">Подписка $5–12/мес</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАК НАЧАТЬ -->
+    <section id="how-it-works" class="section-steps">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="steps.tag">БЫСТРЫЙ СТАРТ</span>
+          <h2 class="section-title" data-i18n="steps.title">Три шага до полного доступа</h2>
+          <p class="section-subtitle" data-i18n="steps.subtitle">Без консольных команд, батников и ручной настройки служб.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-number">01</div>
+            <h3 class="step-title" data-i18n="steps.s1Title">Скачайте Zapret Lite 0.2.0</h3>
+            <p class="step-desc" data-i18n="steps.s1Desc">Загрузите компактный установщик с GitHub Releases и установите за пару секунд.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-number">02</div>
+            <h3 class="step-title" data-i18n="steps.s2Title">Разрешите WinDivert</h3>
+            <p class="step-desc" data-i18n="steps.s2Desc">Подтвердите права администратора для запуска сетевого драйвера на локальном ПК.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-number">03</div>
+            <h3 class="step-title" data-i18n="steps.s3Title">Включите защиту</h3>
+            <p class="step-desc" data-i18n="steps.s3Desc">Нажмите центральную кнопку питания или активируйте умный автоподбор стратегии.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-faq">
+      <div class="container faq-container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="faq.tag">ЧАСТЫЕ ВОПРОСЫ</span>
+          <h2 class="section-title" data-i18n="faq.title">Всё, что важно знать</h2>
+          <p class="section-subtitle" data-i18n="faq.subtitle">Если нужна помощь с выбором стратегии под вашего провайдера — загляните в Discord.</p>
+        </div>
+
+        <div class="faq-accordion reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span data-i18n="faq.q1">Это безопасно для компьютера и моих данных?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n-html="faq.a1">
+                <strong>Да, полностью безопасно.</strong> Zapret Lite работает локально и не пересылает ваш трафик через посторонние серверы. Программа лишь модифицирует начальные заголовки пакетов через драйвер WinDivert, чтобы фильтры ТСПУ не срабатывали.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span data-i18n="faq.q2">Зачем программе права администратора?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n-html="faq.a2">
+                Windows разрешает перехват и модификацию сетевых пакетов на уровне драйвера <strong>WinDivert</strong> только при запуске с повышенными привилегиями.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span data-i18n="faq.q3">Вырастет ли пинг в онлайн-играх?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n-html="faq.a3">
+                <strong>Нет.</strong> Игровые пакеты идут напрямую к серверам без проксирования, поэтому задержка в CS2, Dota 2 и Valorant не меняется ни на 1 мс.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span data-i18n="faq.q4">Как работает умный автоподбор стратегии в v0.2.0?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n="faq.a4">
+                При включении тумблера «Автоматический выбор способа» клиент последовательно проверяет доступность YouTube и Discord на разных пресетах, выбирает самый быстрый и сохраняет его для последующих запусков.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span data-i18n="faq.q5">Как работает встроенный прокси Telegram?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n="faq.a5">
+                На вкладке Telegram запускается локальный туннель 127.0.0.1:1443 поверх WebSockets TLS. Нажмите «Подключить в Telegram», и параметры применятся к клиенту автоматически.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span data-i18n="faq.q6">Зачем вкладка API и как приходят обновления?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n="faq.a6">
+                Вкладка API позволяет добавлять свои кнопки, переключатели и мониторы на JavaScript по встроенной Вики-документации. А обновления самой программы проверяются и устанавливаются напрямую с GitHub с цифровой проверкой подписи.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БАННЕР СООБЩЕСТВА И GITHUB -->
+    <section class="section-cloud-banner">
+      <div class="container">
+        <div class="cloud-card reveal">
+          <h2 class="cloud-title" data-i18n-html="community.title">Присоединяйтесь к <span class="silver-gradient">сообществу</span></h2>
+          <p class="cloud-desc" data-i18n="community.desc">
+            Обсуждайте пресеты, делитесь модами для ZapretLite API и получайте новые релизы первыми.
+          </p>
+          <div class="cloud-actions">
+            <a href="https://discord.gg/MdJNc6dH2G" target="_blank" rel="noopener" class="btn btn-lg btn-white">
+              <img src="assets/discord.png" alt="Discord" class="discord-btn-icon" />
+              <span data-i18n="community.btn">Discord сервер</span>
+            </a>
+            <a href="https://github.com/MorzhPetya/zapret-lite" target="_blank" rel="noopener" class="btn btn-lg btn-glass">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              <span data-i18n="community.github">GitHub репозиторий</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="assets/icon.png" alt="Zapret Lite" class="footer-icon" />
+          <span class="footer-title">ZAPRET LITE</span>
+        </div>
+        <p class="footer-tagline" data-i18n="footer.tagline">Свободный интернет, чистая скорость и приватность без компромиссов.</p>
+        <p class="footer-copy">CREATED BY <strong>LOMKA</strong> • 2026</p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-column">
+          <span class="footer-col-title" data-i18n="footer.navTitle">Навигация</span>
+          <a href="#hero" data-i18n="footer.navHome">Главная</a>
+          <a href="#whats-new" data-i18n="nav.whatsNew">Новое в 0.2.0</a>
+          <a href="#features" data-i18n="nav.features">Возможности</a>
+          <a href="#comparison" data-i18n="footer.navComparison">Сравнение с VPN</a>
+        </div>
+
+        <div class="footer-column">
+          <span class="footer-col-title" data-i18n="footer.commTitle">Ресурсы</span>
+          <a href="https://github.com/MorzhPetya/zapret-lite/releases" target="_blank" rel="noopener">GitHub Releases</a>
+          <a href="https://discord.gg/MdJNc6dH2G" target="_blank" rel="noopener" data-i18n="footer.commDiscord">Discord сервер</a>
+          <a href="#faq" data-i18n="footer.commFaq">Поддержка &amp; FAQ</a>
+        </div>
+
+        <div class="footer-column">
+          <span class="footer-col-title" data-i18n="footer.platTitle">Платформа</span>
+          <span>Windows 10 / 11 64-bit</span>
+          <span data-i18n="footer.driver">Драйвер: WinDivert</span>
+          <span id="footer-version-text" data-i18n="footer.version">Версия: 0.2.0 (Obsidian)</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Уведомление о начале загрузки -->
+  <div id="download-toast" class="download-toast hidden" role="status" aria-live="polite">
+    <div class="toast-indicator">✓</div>
+    <div class="toast-body">
+      <strong data-i18n="toast.title">Загрузка началась!</strong>
+      <span data-i18n="toast.desc">Запустите установщик и подтвердите права администратора.</span>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
