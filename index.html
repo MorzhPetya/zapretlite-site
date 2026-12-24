@@ -9,6 +9,18 @@
     if (window.MAINTENANCE_MODE && !location.search.includes('preview=1')) {
       location.replace('maintenance.html');
     }
+    (function () {
+      var wp = new URLSearchParams(location.search).get('winter');
+      window.WINTER_ACTIVE = wp === '1' ? true : wp === '0' ? false : Boolean(window.WINTER_MODE);
+      if (window.WINTER_ACTIVE) {
+        document.documentElement.classList.add('winter-mode');
+        try {
+          if (localStorage.getItem('zapret_snow_paused') === '1') {
+            document.documentElement.classList.add('snow-paused');
+          }
+        } catch (_) {}
+      }
+    })();
   </script>
   <title data-i18n="meta.title">Zapret Lite 0.2.0 — Свободный интернет без замедлений</title>
 
@@ -19,11 +31,24 @@
     content="zapret lite, zapret lite 0.2.0, zapret gui, обход блокировок, youtube 4k, discord rtc, telegram mtproto, windivert, dpi bypass, windows" />
   <meta name="author" content="lomka" />
 
+  <link rel="canonical" href="https://zapretlite.top/" />
+  <meta property="og:url" content="https://zapretlite.top/" />
+  <meta property="og:site_name" content="Zapret Lite" />
   <meta property="og:title" content="Zapret Lite 0.2.0 — Свободный интернет без замедлений" />
   <meta property="og:description"
     content="Сверхлегкий клиент обхода DPI в стиле Obsidian Monochrome. YouTube 4K, Discord Voice, встроенный Telegram MTProto WSS и умный автоподбор стратегий." />
-  <meta property="og:image" content="assets/icon.png" />
+  <meta property="og:image" content="https://zapretlite.top/assets/og-preview.png" />
+  <meta property="og:image:secure_url" content="https://zapretlite.top/assets/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Zapret Lite 0.2.0 Obsidian Edition — Свободный интернет без замедлений" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zapret Lite 0.2.0 — Свободный интернет без замедлений" />
+  <meta name="twitter:description"
+    content="Сверхлегкий клиент обхода DPI в стиле Obsidian Monochrome. YouTube 4K, Discord Voice, встроенный Telegram MTProto WSS и умный автоподбор стратегий." />
+  <meta name="twitter:image" content="https://zapretlite.top/assets/og-preview.png" />
   <meta name="theme-color" content="#060709" />
 
   <!-- Иконки -->
@@ -50,7 +75,35 @@
     <div class="header-container">
       <a href="#hero" class="brand-logo">
         <img src="assets/icon.png" alt="Zapret Lite" class="brand-icon" />
-        <span class="brand-title">ZAPRET LITE</span>
+        <span class="brand-title-wrap">
+          <svg class="winter-only winter-snow-brand-back" viewBox="0 0 144 16" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="snowBrandBack" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#cbd5e1" />
+                <stop offset="68%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#1e293b" stop-opacity="0.15" />
+              </linearGradient>
+            </defs>
+            <path d="M4 13.5C12 6.8 26 4.8 40 7.2C54 2.8 72 2.4 86 6.8C99 3.6 116 4 129 7.8C135 9.6 139 11.4 141 13.5Z" fill="url(#snowBrandBack)" />
+          </svg>
+          <span class="brand-title">ZAPRET LITE</span>
+          <svg class="winter-only winter-snow-brand-front" viewBox="0 0 144 16" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="snowBrandFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="52%" stop-color="#e6edf6" />
+                <stop offset="100%" stop-color="#9fb0c6" />
+              </linearGradient>
+            </defs>
+            <path d="M1 12.2C5 9.2 14 7.6 24 8.8C33 6.8 46 6.8 55 9C66 7.4 79 7.6 89 9.4C100 7.2 114 7.1 124 9.2C132 7.8 139 9.2 142.5 11.8C144 13 142.5 14.5 139 14.8C128 15.6 114 15.4 102 15C86 14.5 72 15.6 56 15.2C38 14.8 22 15.5 9 14.9C3.5 14.6 0 13.6 1 12.2Z" fill="url(#snowBrandFront)" />
+            <path d="M29 8.1C37 6.8 46 6.9 53 8.5" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.92" />
+            <path d="M97 8.4C106 7.1 115 7.2 122 8.7" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.92" />
+            <path d="M63 8.6C71 7.6 79 7.8 86 9" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity="0.82" />
+            <circle class="snow-sparkle sp1" cx="41" cy="8.2" r="0.9" fill="#ffffff" />
+            <circle class="snow-sparkle sp2" cx="110" cy="8.3" r="0.9" fill="#ffffff" />
+            <circle class="snow-sparkle sp3" cx="76" cy="9.2" r="0.8" fill="#ffffff" />
+          </svg>
+        </span>
         <span id="header-version-badge" class="brand-badge">v0.2.0</span>
       </a>
 
@@ -58,6 +111,7 @@
       <nav class="nav-menu" aria-label="Основная навигация">
         <a href="#whats-new" class="nav-link" data-i18n="nav.whatsNew">Новое в 0.2.0</a>
         <a href="#features" class="nav-link" data-i18n="nav.features">Возможности</a>
+        <a href="#year-review" class="nav-link nav-link-year winter-only" data-i18n="nav.yearReview">Итоги 2026</a>
         <a href="#comparison" class="nav-link" data-i18n="nav.comparison">Преимущества</a>
         <a href="#how-it-works" class="nav-link" data-i18n="nav.howItWorks">Как начать</a>
         <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
@@ -88,6 +142,28 @@
       </div>
     </div>
 
+    <!-- Тончайшая серебристо-белая микро-гирлянда под шапкой (Winter Mode) -->
+    <div class="winter-only winter-garland" aria-hidden="true">
+      <svg class="winter-garland-svg" viewBox="0 0 1440 24" preserveAspectRatio="none" fill="none">
+        <defs>
+          <radialGradient id="garlandBulbGlow">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="45%" stop-color="#dbeafe" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <path d="M0 2 Q90 15 180 2 Q270 15 360 2 Q450 15 540 2 Q630 15 720 2 Q810 15 900 2 Q990 15 1080 2 Q1170 15 1260 2 Q1350 15 1440 2" stroke="rgba(255,255,255,0.14)" stroke-width="0.9" fill="none" />
+        <g class="gl-bulb b1"><circle cx="90" cy="8.5" r="7" fill="url(#garlandBulbGlow)" /><circle cx="90" cy="8.5" r="1.7" fill="#ffffff" /></g>
+        <g class="gl-bulb b2"><circle cx="270" cy="8.5" r="6.5" fill="url(#garlandBulbGlow)" /><circle cx="270" cy="8.5" r="1.6" fill="#eef4ff" /></g>
+        <g class="gl-bulb b3"><circle cx="450" cy="8.5" r="7" fill="url(#garlandBulbGlow)" /><circle cx="450" cy="8.5" r="1.7" fill="#ffffff" /></g>
+        <g class="gl-bulb b4"><circle cx="630" cy="8.5" r="6" fill="url(#garlandBulbGlow)" /><circle cx="630" cy="8.5" r="1.5" fill="#e2ebfa" /></g>
+        <g class="gl-bulb b2"><circle cx="810" cy="8.5" r="7" fill="url(#garlandBulbGlow)" /><circle cx="810" cy="8.5" r="1.7" fill="#ffffff" /></g>
+        <g class="gl-bulb b1"><circle cx="990" cy="8.5" r="6.5" fill="url(#garlandBulbGlow)" /><circle cx="990" cy="8.5" r="1.6" fill="#eef4ff" /></g>
+        <g class="gl-bulb b4"><circle cx="1170" cy="8.5" r="7" fill="url(#garlandBulbGlow)" /><circle cx="1170" cy="8.5" r="1.7" fill="#ffffff" /></g>
+        <g class="gl-bulb b3"><circle cx="1350" cy="8.5" r="6.5" fill="url(#garlandBulbGlow)" /><circle cx="1350" cy="8.5" r="1.6" fill="#e2ebfa" /></g>
+      </svg>
+    </div>
+
     <!-- Мобильное выдвижное меню -->
     <div id="mobile-drawer" class="mobile-drawer">
       <div class="mobile-lang-row">
@@ -99,6 +175,7 @@
       </div>
       <a href="#whats-new" class="mobile-nav-link" data-i18n="nav.whatsNew">Новое в 0.2.0</a>
       <a href="#features" class="mobile-nav-link" data-i18n="nav.features">Возможности</a>
+      <a href="#year-review" class="mobile-nav-link mobile-nav-year winter-only" data-i18n="nav.yearReview">Итоги 2026</a>
       <a href="#comparison" class="mobile-nav-link" data-i18n="nav.comparison">Преимущества</a>
       <a href="#how-it-works" class="mobile-nav-link" data-i18n="nav.howItWorks">Как начать</a>
       <a href="#faq" class="mobile-nav-link" data-i18n="nav.faq">FAQ</a>
@@ -123,6 +200,14 @@
         <div class="hero-intro">
           <div id="hero-version-pill" class="hero-badge">
             <span class="badge-dot"></span>
+            <svg class="winter-only winter-badge-flake" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="2.5" x2="12" y2="21.5" />
+              <line x1="3.8" y1="7.2" x2="20.2" y2="16.8" />
+              <line x1="20.2" y1="7.2" x2="3.8" y2="16.8" />
+              <path d="M9.6 5L12 7.2L14.4 5M9.6 19L12 16.8L14.4 19" />
+              <path d="M5.2 10.6L7.9 9.5L7.6 6.5M18.8 13.4L16.1 14.5L16.4 17.5" />
+              <path d="M16.4 6.5L16.1 9.5L18.8 10.6M7.6 17.5L7.9 14.5L5.2 13.4" />
+            </svg>
             <span class="badge-text" data-i18n="hero.badge">Zapret Lite 0.2.0 • Obsidian Edition • Windows 10 / 11</span>
           </div>
 
@@ -198,7 +283,57 @@
         <!-- ИНТЕРАКТИВНЫЙ МАКЕТ ПРИЛОЖЕНИЯ V0.2.0 OBSIDIAN MONOCHROME -->
         <div id="app-mockup-showcase" class="hero-mockup-wrapper">
           <div id="mockup-window" class="mockup-window" data-theme="monochrome">
-            <div class="mockup-ambient-glow" aria-hidden="true"></div>
+            <div class="mockup-bg-clip" aria-hidden="true">
+              <div class="mockup-ambient-glow"></div>
+            </div>
+
+            <!-- Объёмные снежные сугробы на верхнем крае окна (Winter Mode) -->
+            <svg class="winter-only winter-snowdrift winter-snow-mockup-left" viewBox="0 0 320 46" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="snowMockLeftBack" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e5edf7" />
+                  <stop offset="65%" stop-color="#b7c4d6" />
+                  <stop offset="100%" stop-color="#7c8aa0" />
+                </linearGradient>
+                <linearGradient id="snowMockLeftFront" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="48%" stop-color="#edf2f9" />
+                  <stop offset="82%" stop-color="#cbd5e3" />
+                  <stop offset="100%" stop-color="#9aa8bc" />
+                </linearGradient>
+              </defs>
+              <path d="M10 26C19 13 38 11 55 17C70 7 95 4 118 14C137 6 164 6 184 15C204 8 232 9 253 18C272 12 296 14 310 26Z" fill="url(#snowMockLeftBack)" opacity="0.9" />
+              <path d="M2 24C5 18 14 15 24 17C35 9 54 6 71 13C84 3 108 1 127 11C139 6 157 5 170 13C184 7 205 6 221 15C236 10 258 11 273 19C286 15 304 17 315 23C319 25 319 28 314 29C305 30 296 27 288 30C279 33 271 36 261 33C251 30 242 29 233 34C224 39 213 38 205 33C196 28 186 29 178 35C169 41 157 42 148 36C139 30 128 31 119 37C109 43 96 42 86 35C77 29 66 30 57 35C48 40 37 39 29 33C21 28 12 31 5 29C1 28 0 26 2 24Z" fill="url(#snowMockLeftFront)" />
+              <path d="M36 15C51 9 67 9 77 14" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.92" />
+              <path d="M88 10C102 4 118 4 130 11" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.95" />
+              <path d="M186 12C200 7 215 8 226 14" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" opacity="0.9" />
+              <path d="M242 15C255 12 269 13 279 18" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.82" />
+              <path d="M12 26C26 23 39 29 53 26C69 23 82 32 98 30C115 28 129 22 146 28C164 34 180 24 198 27C214 30 227 23 243 26C261 29 278 24 297 26" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity="0.35" />
+              <circle class="snow-sparkle sp1" cx="106" cy="8" r="1.5" fill="#ffffff" />
+              <circle class="snow-sparkle sp2" cx="204" cy="11" r="1.25" fill="#ffffff" />
+              <circle class="snow-sparkle sp3" cx="56" cy="14" r="1.1" fill="#ffffff" />
+            </svg>
+
+            <svg class="winter-only winter-snowdrift winter-snow-mockup-right" viewBox="0 0 210 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="snowMockRightBack" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e3ecf6" />
+                  <stop offset="100%" stop-color="#808ea3" />
+                </linearGradient>
+                <linearGradient id="snowMockRightFront" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="52%" stop-color="#ebf1f8" />
+                  <stop offset="86%" stop-color="#c6d1e0" />
+                  <stop offset="100%" stop-color="#96a5ba" />
+                </linearGradient>
+              </defs>
+              <path d="M8 21C18 11 36 9 52 14C66 5 92 4 112 12C132 5 158 7 177 15C190 12 199 15 204 21Z" fill="url(#snowMockRightBack)" opacity="0.88" />
+              <path d="M2 20C6 14 16 12 27 14C39 7 58 6 73 12C88 4 113 3 130 11C144 6 164 7 177 14C189 12 202 15 207 20C210 22 209 25 204 25C195 25 186 22 178 26C169 30 158 30 150 26C141 22 132 23 123 28C113 33 101 32 92 27C82 22 71 23 61 28C51 32 40 31 32 26C24 22 14 25 6 24C1 23 0 22 2 20Z" fill="url(#snowMockRightFront)" />
+              <path d="M90 9C104 5 119 5 130 10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.92" />
+              <path d="M40 12C51 9 62 9 71 12" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+              <circle class="snow-sparkle sp2" cx="112" cy="8" r="1.3" fill="#ffffff" />
+              <circle class="snow-sparkle sp3" cx="163" cy="12" r="1.05" fill="#ffffff" />
+            </svg>
 
             <!-- Верхние кастомные кнопки управления окном (v0.2.0) -->
             <div class="mockup-window-topbar">
@@ -566,16 +701,10 @@
               </p>
             </div>
             <div class="bento-visual bento-visual-webgl" aria-hidden="true">
-              <svg class="tesseract-wire" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
-                <polygon points="50,12 85,30 85,70 50,88 15,70 15,30" opacity="0.7" />
-                <polygon points="50,28 70,39 70,61 50,72 30,61 30,39" opacity="0.95" />
-                <line x1="50" y1="12" x2="50" y2="28" opacity="0.45" />
-                <line x1="85" y1="30" x2="70" y2="39" opacity="0.45" />
-                <line x1="85" y1="70" x2="70" y2="61" opacity="0.45" />
-                <line x1="50" y1="88" x2="50" y2="72" opacity="0.45" />
-                <line x1="15" y1="70" x2="30" y2="61" opacity="0.45" />
-                <line x1="15" y1="30" x2="30" y2="39" opacity="0.45" />
-              </svg>
+              <div class="tesseract-stage">
+                <canvas id="bento-tesseract-canvas" class="bento-tesseract-canvas" width="220" height="148"></canvas>
+                <span class="tesseract-hud-tag">4D TESSERACT • LIVE</span>
+              </div>
             </div>
           </div>
 
@@ -758,6 +887,157 @@
             <p class="feature-desc" data-i18n="features.f6Desc">
               Никаких аккаунтов, телеметрии и скрытых фоновых служб. Приложение работает полностью автономно на вашем ПК.
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИТОГИ 2026 ГОДА (ТОЛЬКО В WINTER MODE) -->
+    <section id="year-review" class="section-year-review winter-only">
+      <div class="container">
+        <div class="yr-header reveal">
+          <div class="yr-eyebrow-pill">
+            <svg class="winter-badge-flake" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="2.5" x2="12" y2="21.5" />
+              <line x1="3.8" y1="7.2" x2="20.2" y2="16.8" />
+              <line x1="20.2" y1="7.2" x2="3.8" y2="16.8" />
+              <path d="M9.6 5L12 7.2L14.4 5M9.6 19L12 16.8L14.4 19" />
+              <path d="M5.2 10.6L7.9 9.5L7.6 6.5M18.8 13.4L16.1 14.5L16.4 17.5" />
+              <path d="M16.4 6.5L16.1 9.5L18.8 10.6M7.6 17.5L7.9 14.5L5.2 13.4" />
+            </svg>
+            <span data-i18n="yr.tag">ИТОГИ 2026 • ZAPRET LITE WRAPPED</span>
+          </div>
+          <h2 class="section-title" data-i18n-html="yr.title">Путь Zapret Lite в <span class="silver-gradient">2026 году</span></h2>
+          <p class="section-subtitle" data-i18n="yr.subtitle">
+            От первой сборки v0.1.1 в июле до Obsidian Edition — реальная статистика GitHub, график загрузок и хронология всех релизов.
+          </p>
+          <div class="yr-header-actions">
+            <button id="open-yr-story-btn" type="button" class="btn btn-lg btn-white">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none" />
+              </svg>
+              <span data-i18n="yr.openStoryBtn">Смотреть в формате сторис</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Обратный отсчёт до Нового 2027 года -->
+        <div id="yr-countdown-card" class="yr-countdown-card reveal">
+          <div class="yr-cd-top">
+            <div class="yr-cd-badge">
+              <svg class="winter-badge-flake" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="2.5" x2="12" y2="21.5" />
+                <line x1="3.8" y1="7.2" x2="20.2" y2="16.8" />
+                <line x1="20.2" y1="7.2" x2="3.8" y2="16.8" />
+                <path d="M9.6 5L12 7.2L14.4 5M9.6 19L12 16.8L14.4 19" />
+              </svg>
+              <span id="yr-cd-label" data-i18n="yr.cdTitle">ДО НОВОГО 2027 ГОДА</span>
+            </div>
+            <span id="yr-cd-progress-label" class="yr-cd-progress-label lang-anim">2026 • 98%</span>
+          </div>
+
+          <div id="yr-cd-timer" class="yr-cd-grid" aria-live="off">
+            <div class="yr-cd-unit">
+              <span id="yr-cd-days" class="yr-cd-num">00</span>
+              <span id="yr-cd-days-lbl" class="yr-cd-unit-label lang-anim">дней</span>
+            </div>
+            <span class="yr-cd-sep" aria-hidden="true">:</span>
+            <div class="yr-cd-unit">
+              <span id="yr-cd-hours" class="yr-cd-num">00</span>
+              <span id="yr-cd-hours-lbl" class="yr-cd-unit-label lang-anim">часов</span>
+            </div>
+            <span class="yr-cd-sep" aria-hidden="true">:</span>
+            <div class="yr-cd-unit">
+              <span id="yr-cd-mins" class="yr-cd-num">00</span>
+              <span id="yr-cd-mins-lbl" class="yr-cd-unit-label lang-anim">минут</span>
+            </div>
+            <span class="yr-cd-sep" aria-hidden="true">:</span>
+            <div class="yr-cd-unit is-seconds">
+              <span id="yr-cd-secs" class="yr-cd-num">00</span>
+              <span id="yr-cd-secs-lbl" class="yr-cd-unit-label lang-anim">секунд</span>
+            </div>
+          </div>
+
+          <div id="yr-cd-celebrate" class="yr-cd-celebrate hidden">
+            <div class="yr-cd-celebrate-title" data-i18n="yr.cdHappyTitle">С Новым 2027 годом!</div>
+            <p class="yr-cd-celebrate-sub" data-i18n="yr.cdHappySub">Спасибо, что провели 2026 год вместе с Zapret Lite — впереди v0.2.1 и новые высоты.</p>
+          </div>
+
+          <div class="yr-cd-bar-track" aria-hidden="true">
+            <span id="yr-cd-bar-fill" class="yr-cd-bar-fill"></span>
+          </div>
+        </div>
+
+        <!-- Анимированная сетка KPI -->
+        <div class="yr-kpi-grid reveal">
+          <div class="yr-kpi-card">
+            <div class="yr-kpi-value" id="yr-kpi-downloads" data-count-target="74">74</div>
+            <div class="yr-kpi-label" data-i18n="yr.kpiDownloads">Всего скачиваний</div>
+            <div class="yr-kpi-sub" data-i18n="yr.kpiDownloadsSub">GitHub Releases • Live</div>
+          </div>
+
+          <div class="yr-kpi-card">
+            <div class="yr-kpi-value" id="yr-kpi-peak" data-count-target="16">16</div>
+            <div class="yr-kpi-label" id="yr-kpi-peak-label" data-i18n="yr.kpiPeak">Рекорд версии v0.2.0</div>
+            <div class="yr-kpi-sub" data-i18n="yr.kpiPeakSub">Топ-релиз года</div>
+          </div>
+
+          <div class="yr-kpi-card">
+            <div class="yr-kpi-value" id="yr-kpi-releases" data-count-target="10">10</div>
+            <div class="yr-kpi-label" data-i18n="yr.kpiReleases">Релизов за год</div>
+            <div class="yr-kpi-sub" id="yr-kpi-releases-sub">v0.1.1 → v0.2.0</div>
+          </div>
+
+          <div class="yr-kpi-card">
+            <div class="yr-kpi-value" id="yr-kpi-lines" data-count-target="18370" data-count-suffix="+">18 370+</div>
+            <div class="yr-kpi-label" data-i18n="yr.kpiLines">Строк кода</div>
+            <div class="yr-kpi-sub">Rust • JS • CSS • HTML</div>
+          </div>
+        </div>
+
+        <!-- Интерактивный двухколоночный дашборд: График + Девлог -->
+        <div class="yr-dashboard-grid reveal">
+          <!-- Левая карточка: График скачиваний -->
+          <div class="yr-chart-card">
+            <div class="yr-card-top">
+              <div>
+                <h3 class="yr-card-title" data-i18n="yr.chartTitle">График скачиваний 2026</h3>
+                <p class="yr-card-meta" data-i18n="yr.chartSubtitle">Пик разработки — июль • Хит года — v0.2.0</p>
+              </div>
+              <div class="yr-chart-switch" role="group" aria-label="Режим графика">
+                <button type="button" class="yr-mode-btn active" data-chart-mode="months" data-i18n="yr.chartMonths">По месяцам</button>
+                <button type="button" class="yr-mode-btn" data-chart-mode="versions" data-i18n="yr.chartVersions">По версиям</button>
+              </div>
+            </div>
+
+            <div id="yr-chart-insight" class="yr-chart-insight lang-anim">Июль: 35 скачиваний • 6 релизов</div>
+
+            <div id="yr-chart-bars" class="yr-chart-bars" role="img" aria-label="График скачиваний Zapret Lite за 2026 год"></div>
+
+            <p class="yr-chart-footnote" data-i18n="yr.chartFootnote">
+              Данные синхронизируются напрямую с GitHub Releases API.
+            </p>
+          </div>
+
+          <!-- Правая карточка: Девлог 2026 по месяцам -->
+          <div class="yr-timeline-card">
+            <div class="yr-card-top">
+              <div>
+                <h3 class="yr-card-title" data-i18n="yr.devlogTitle">Девлог 2026 по месяцам</h3>
+                <p class="yr-card-meta" data-i18n="yr.devlogSubtitle">Нажмите на месяц, чтобы увидеть обновления</p>
+              </div>
+              <span id="yr-month-badge" class="yr-month-badge lang-anim">6 релизов</span>
+            </div>
+
+            <div class="yr-months-nav" role="tablist" aria-label="Месяцы 2026 года">
+              <button type="button" class="yr-month-pill active" data-yr-month="jul" data-i18n="yr.mJul">Июль</button>
+              <button type="button" class="yr-month-pill" data-yr-month="aug" data-i18n="yr.mAug">Август</button>
+              <button type="button" class="yr-month-pill" data-yr-month="oct" data-i18n="yr.mOct">Октябрь</button>
+              <button type="button" class="yr-month-pill" data-yr-month="nov" data-i18n="yr.mNov">Ноябрь</button>
+              <button type="button" class="yr-month-pill" data-yr-month="dec" data-i18n="yr.mDec">Декабрь</button>
+            </div>
+
+            <div id="yr-devlog-stage" class="yr-devlog-stage lang-anim" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -952,6 +1232,47 @@
     <section class="section-cloud-banner">
       <div class="container">
         <div class="cloud-card reveal">
+          <!-- Объёмные снежные сугробы на верхнем крае баннера (Winter Mode) -->
+          <svg class="winter-only winter-snowdrift winter-snow-banner-left" viewBox="0 0 300 44" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="snowBannerLeftBack" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e3ebf5" />
+                <stop offset="100%" stop-color="#7c8aa0" />
+              </linearGradient>
+              <linearGradient id="snowBannerLeftFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="50%" stop-color="#edf2f9" />
+                <stop offset="85%" stop-color="#cbd5e3" />
+                <stop offset="100%" stop-color="#98a7bc" />
+              </linearGradient>
+            </defs>
+            <path d="M8 25C19 12 40 10 58 16C75 6 102 3 125 13C147 5 178 6 198 15C218 8 248 11 268 18C280 15 289 19 294 25Z" fill="url(#snowBannerLeftBack)" opacity="0.88" />
+            <path d="M2 24C6 17 17 14 29 16C42 7 64 5 82 12C98 2 125 1 144 11C160 5 182 5 198 14C215 9 240 10 256 18C270 15 287 18 296 23C300 26 298 29 292 29C282 29 272 26 263 30C253 34 242 35 232 30C221 25 210 27 200 33C189 39 175 39 164 33C153 27 140 28 129 35C117 42 102 41 91 34C80 27 67 28 56 34C46 39 34 37 25 32C17 27 9 30 4 28C1 27 0 25 2 24Z" fill="url(#snowBannerLeftFront)" />
+            <path d="M98 9C113 4 129 4 142 10" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.95" />
+            <path d="M41 13C54 8 69 8 79 13" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.88" />
+            <circle class="snow-sparkle sp1" cx="122" cy="8" r="1.4" fill="#ffffff" />
+            <circle class="snow-sparkle sp3" cx="223" cy="14" r="1.1" fill="#ffffff" />
+          </svg>
+
+          <svg class="winter-only winter-snowdrift winter-snow-banner-right" viewBox="0 0 190 34" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="snowBannerRightBack" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e3ebf5" />
+                <stop offset="100%" stop-color="#7c8aa0" />
+              </linearGradient>
+              <linearGradient id="snowBannerRightFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="52%" stop-color="#ebf1f8" />
+                <stop offset="86%" stop-color="#c6d1e0" />
+                <stop offset="100%" stop-color="#96a5ba" />
+              </linearGradient>
+            </defs>
+            <path d="M6 20C17 10 37 8 53 13C69 4 95 4 114 12C134 6 159 8 175 16C180 17 183 19 185 21Z" fill="url(#snowBannerRightBack)" opacity="0.86" />
+            <path d="M2 19C6 13 17 11 28 13C41 6 61 5 77 11C93 3 118 3 135 11C149 7 167 9 180 16C186 18 190 21 187 23C183 25 176 22 169 24C160 27 151 29 142 25C132 21 122 23 113 28C103 33 91 32 82 26C72 20 60 21 50 27C41 32 30 30 22 25C14 21 7 24 3 22C1 21 0 20 2 19Z" fill="url(#snowBannerRightFront)" />
+            <path d="M94 8C107 4 121 5 131 9" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.92" />
+            <circle class="snow-sparkle sp2" cx="114" cy="7.5" r="1.25" fill="#ffffff" />
+          </svg>
+
           <h2 class="cloud-title" data-i18n-html="community.title">Присоединяйтесь к <span class="silver-gradient">сообществу</span></h2>
           <p class="cloud-desc" data-i18n="community.desc">
             Обсуждайте пресеты, делитесь модами для ZapretLite API и получайте новые релизы первыми.
@@ -1012,6 +1333,114 @@
     </div>
   </footer>
 
+  <!-- ПОЛНОЭКРАННОЕ МОДАЛЬНОЕ ОКНО СТОРИС «ИТОГИ 2026» (БЕЗ .winter-only!) -->
+  <div id="yr-story-modal" class="yr-story-modal hidden" role="dialog" aria-modal="true" aria-label="Итоги 2026 года">
+    <div id="yr-story-backdrop" class="yr-story-backdrop"></div>
+    <div id="yr-story-card" class="yr-story-card">
+      <div class="yr-story-sheen" aria-hidden="true"></div>
+
+      <!-- Прогресс-бар из 5 сегментов -->
+      <div class="yr-story-progress" aria-hidden="true">
+        <div class="yr-progress-seg active"><span class="yr-progress-fill"></span></div>
+        <div class="yr-progress-seg"><span class="yr-progress-fill"></span></div>
+        <div class="yr-progress-seg"><span class="yr-progress-fill"></span></div>
+        <div class="yr-progress-seg"><span class="yr-progress-fill"></span></div>
+        <div class="yr-progress-seg"><span class="yr-progress-fill"></span></div>
+      </div>
+
+      <!-- Верхняя шапка сторис -->
+      <div class="yr-story-topbar">
+        <div class="yr-story-brand">
+          <img src="assets/icon.png" alt="Zapret Lite" class="yr-story-logo" />
+          <span>ZAPRET LITE • 2026</span>
+        </div>
+        <button id="yr-story-close" type="button" class="yr-story-close" aria-label="Закрыть">✕</button>
+      </div>
+
+      <!-- Слайды -->
+      <div id="yr-story-slides" class="yr-story-slides">
+        <!-- Слайд 1: Старт -->
+        <div class="yr-slide active" data-slide="0">
+          <span class="yr-slide-kicker" data-i18n="yr.s1Kicker">НАЧАЛО ПУТИ</span>
+          <div class="yr-story-big-num">14.07.2026</div>
+          <h3 class="yr-slide-title" data-i18n="yr.s1Title">Первый релиз v0.1.1</h3>
+          <p class="yr-slide-text" data-i18n="yr.s1Text">
+            Именно в этот день вышел первый билд Zapret Lite с автообновлением. С тех пор прошло 163 дня непрерывной разработки.
+          </p>
+          <div class="yr-slide-chip" data-i18n="yr.s1Chip">163 дня в эфире • 6 месяцев роста</div>
+        </div>
+
+        <!-- Слайд 2: Масштаб -->
+        <div class="yr-slide" data-slide="1">
+          <span class="yr-slide-kicker" data-i18n="yr.s2Kicker">МАСШТАБ ГОДА</span>
+          <div id="yr-story-total-dl" class="yr-story-big-num">74</div>
+          <h3 class="yr-slide-title" data-i18n="yr.s2Title">скачивания на GitHub Releases</h3>
+          <div class="yr-slide-mini-stats">
+            <div class="yr-mini-stat">
+              <strong id="yr-story-releases-num">10</strong>
+              <span data-i18n="yr.s2Releases">релизов</span>
+            </div>
+            <div class="yr-mini-stat">
+              <strong>18 370+</strong>
+              <span data-i18n="yr.s2Lines">строк кода</span>
+            </div>
+          </div>
+          <p class="yr-slide-text" data-i18n="yr.s2Text">
+            Никакой рекламы и скрытой телеметрии — всё на Rust, Tauri v2 и чистом JS.
+          </p>
+        </div>
+
+        <!-- Слайд 3: Рекорды -->
+        <div class="yr-slide" data-slide="2">
+          <span class="yr-slide-kicker" data-i18n="yr.s3Kicker">ГЛАВНЫЕ РЕКОРДЫ</span>
+          <div id="yr-story-peak-ver" class="yr-story-big-num">v0.2.0</div>
+          <h3 class="yr-slide-title" id="yr-story-peak-title" data-i18n="yr.s3Title">Хит года — 16 скачиваний</h3>
+          <p class="yr-slide-text" data-i18n="yr.s3Text">
+            Самым продуктивным месяцем стал июль: 6 релизов и 35 скачиваний. А главным хитом — ноябрьский релиз Obsidian Edition.
+          </p>
+          <div class="yr-slide-chip" data-i18n="yr.s3Chip">Июль: 6 релизов • Ноябрь: топ-версия</div>
+        </div>
+
+        <!-- Слайд 4: Эволюция -->
+        <div class="yr-slide" data-slide="3">
+          <span class="yr-slide-kicker" data-i18n="yr.s4Kicker">ЭВОЛЮЦИЯ 2026</span>
+          <h3 class="yr-slide-title" data-i18n="yr.s4Title">4 главных прорыва</h3>
+          <ul class="yr-story-list">
+            <li><span class="yr-list-num">01</span><span data-i18n="yr.s4Item1">Ядро WinDivert и автообновления (Июль)</span></li>
+            <li><span class="yr-list-num">02</span><span data-i18n="yr.s4Item2">Игровой фильтр и терминал логов (Июль–Август)</span></li>
+            <li><span class="yr-list-num">03</span><span data-i18n="yr.s4Item3">Telegram MTProto WSS и сайт (Октябрь)</span></li>
+            <li><span class="yr-list-num">04</span><span data-i18n="yr.s4Item4">Obsidian Monochrome, 5 тем и 3D WebGL (Ноябрь)</span></li>
+          </ul>
+        </div>
+
+        <!-- Слайд 5: 2027 -->
+        <div class="yr-slide" data-slide="4">
+          <span class="yr-slide-kicker" data-i18n="yr.s5Kicker">ВПЕРЁД В 2027</span>
+          <div class="yr-story-big-num">v0.2.1</div>
+          <h3 class="yr-slide-title" data-i18n="yr.s5Title">Спасибо, что вы с нами</h3>
+          <p class="yr-slide-text" data-i18n="yr.s5Text">
+            В следующем году вас ждут открытое JS API со встроенной Вики, патч Telegram-туннеля и фон «Морозное стекло».
+          </p>
+          <div class="yr-story-cta-row">
+            <a id="yr-story-dl-btn"
+              href="https://github.com/MorzhPetya/zapret-lite/releases/download/v0.2.0/Zapret.Lite_0.2.0_x64-setup.exe"
+              class="btn btn-lg btn-white download-trigger" target="_blank" rel="noopener">
+              <span data-i18n="yr.s5Download">Скачать v0.2.0</span>
+            </a>
+            <button id="yr-story-done-btn" type="button" class="btn btn-lg btn-glass" data-i18n="yr.s5Close">Закрыть</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Нижняя навигация сторис -->
+      <div class="yr-story-footer">
+        <button id="yr-story-prev" type="button" class="yr-story-nav-btn" aria-label="Предыдущий слайд">←</button>
+        <span id="yr-story-counter" class="yr-story-counter">1 / 5</span>
+        <button id="yr-story-next" type="button" class="yr-story-nav-btn" aria-label="Следующий слайд">→</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Уведомление о начале загрузки -->
   <div id="download-toast" class="download-toast hidden" role="status" aria-live="polite">
     <div class="toast-indicator">✓</div>
@@ -1020,6 +1449,21 @@
       <span data-i18n="toast.desc">Запустите установщик и подтвердите права администратора.</span>
     </div>
   </div>
+
+  <!-- Плавающая кнопка паузы снегопада (только в Winter Mode) -->
+  <button id="snow-toggle-btn" type="button" class="snow-toggle-btn winter-only" aria-label="Выключить снег" aria-pressed="false" title="Выключить снег">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="2.5" x2="12" y2="21.5" />
+      <line x1="3.8" y1="7.2" x2="20.2" y2="16.8" />
+      <line x1="20.2" y1="7.2" x2="3.8" y2="16.8" />
+      <path d="M9.6 5L12 7.2L14.4 5M9.6 19L12 16.8L14.4 19" />
+      <path d="M5.2 10.6L7.9 9.5L7.6 6.5M18.8 13.4L16.1 14.5L16.4 17.5" />
+      <path d="M16.4 6.5L16.1 9.5L18.8 10.6M7.6 17.5L7.9 14.5L5.2 13.4" />
+      <line class="snow-slash" x1="3.5" y1="20.5" x2="20.5" y2="3.5" stroke-width="2" />
+    </svg>
+    <span id="snow-toggle-text" class="snow-toggle-text lang-anim">Снег</span>
+    <span class="snow-status-dot" aria-hidden="true"></span>
+  </button>
 
   <script src="main.js"></script>
 </body>

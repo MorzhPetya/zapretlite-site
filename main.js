@@ -9,6 +9,7 @@ const translations = {
     'meta.title': 'Zapret Lite 0.2.0 — Свободный интернет без замедлений',
     'nav.whatsNew': 'Новое в 0.2.0',
     'nav.features': 'Возможности',
+    'nav.yearReview': 'Итоги 2026',
     'nav.comparison': 'Преимущества',
     'nav.howItWorks': 'Как начать',
     'nav.faq': 'FAQ',
@@ -168,13 +169,64 @@ const translations = {
     'footer.version': 'Версия: 0.2.0 (Obsidian)',
 
     'toast.title': 'Загрузка началась!',
-    'toast.desc': 'Запустите установщик и подтвердите права администратора.'
+    'toast.desc': 'Запустите установщик и подтвердите права администратора.',
+
+    'yr.tag': 'ИТОГИ 2026 • ZAPRET LITE WRAPPED',
+    'yr.title': 'Путь Zapret Lite в <span class="silver-gradient">2026 году</span>',
+    'yr.subtitle': 'От первой сборки v0.1.1 в июле до Obsidian Edition — реальная статистика GitHub, график загрузок и хронология всех релизов.',
+    'yr.openStoryBtn': 'Смотреть в формате сторис',
+    'yr.kpiDownloads': 'Всего скачиваний',
+    'yr.kpiDownloadsSub': 'GitHub Releases • Live',
+    'yr.kpiPeak': 'Рекорд версии v0.2.0',
+    'yr.kpiPeakSub': 'Топ-релиз года',
+    'yr.kpiReleases': 'Релизов за год',
+    'yr.kpiLines': 'Строк кода',
+    'yr.chartTitle': 'График скачиваний 2026',
+    'yr.chartSubtitle': 'Пик разработки — июль • Хит года — v0.2.0',
+    'yr.chartMonths': 'По месяцам',
+    'yr.chartVersions': 'По версиям',
+    'yr.chartFootnote': 'Данные синхронизируются напрямую с GitHub Releases API.',
+    'yr.devlogTitle': 'Девлог 2026 по месяцам',
+    'yr.devlogSubtitle': 'Нажмите на месяц, чтобы увидеть обновления',
+    'yr.mJul': 'Июль',
+    'yr.mAug': 'Август',
+    'yr.mOct': 'Октябрь',
+    'yr.mNov': 'Ноябрь',
+    'yr.mDec': 'Декабрь',
+    'yr.s1Kicker': 'НАЧАЛО ПУТИ',
+    'yr.s1Title': 'Первый релиз v0.1.1',
+    'yr.s1Text': 'Именно в этот день вышел первый билд Zapret Lite с автообновлением. С тех пор прошло 163 дня непрерывной разработки.',
+    'yr.s1Chip': '163 дня в эфире • 6 месяцев роста',
+    'yr.s2Kicker': 'МАСШТАБ ГОДА',
+    'yr.s2Title': 'скачивания на GitHub Releases',
+    'yr.s2Releases': 'релизов',
+    'yr.s2Lines': 'строк кода',
+    'yr.s2Text': 'Никакой рекламы и скрытой телеметрии — всё на Rust, Tauri v2 и чистом JS.',
+    'yr.s3Kicker': 'ГЛАВНЫЕ РЕКОРДЫ',
+    'yr.s3Title': 'Хит года — 16 скачиваний',
+    'yr.s3Text': 'Самым продуктивным месяцем стал июль: 6 релизов и 35 скачиваний. А главным хитом — ноябрьский релиз Obsidian Edition.',
+    'yr.s3Chip': 'Июль: 6 релизов • Ноябрь: топ-версия',
+    'yr.s4Kicker': 'ЭВОЛЮЦИЯ 2026',
+    'yr.s4Title': '4 главных прорыва',
+    'yr.s4Item1': 'Ядро WinDivert и автообновления (Июль)',
+    'yr.s4Item2': 'Игровой фильтр и терминал логов (Июль–Август)',
+    'yr.s4Item3': 'Telegram MTProto WSS и сайт (Октябрь)',
+    'yr.s4Item4': 'Obsidian Monochrome, 5 тем и 3D WebGL (Ноябрь)',
+    'yr.s5Kicker': 'ВПЕРЁД В 2027',
+    'yr.s5Title': 'Спасибо, что вы с нами',
+    'yr.s5Text': 'В следующем году вас ждут открытое JS API со встроенной Вики, патч Telegram-туннеля и фон «Морозное стекло».',
+    'yr.s5Download': 'Скачать v0.2.0',
+    'yr.s5Close': 'Закрыть',
+    'yr.cdTitle': 'ДО НОВОГО 2027 ГОДА',
+    'yr.cdHappyTitle': 'С Новым 2027 годом!',
+    'yr.cdHappySub': 'Спасибо, что провели 2026 год вместе с Zapret Lite — впереди v0.2.1 и новые высоты.'
   },
 
   en: {
     'meta.title': 'Zapret Lite 0.2.0 — Unrestricted Internet Without Throttling',
     'nav.whatsNew': "What's New in 0.2.0",
     'nav.features': 'Features',
+    'nav.yearReview': '2026 Recap',
     'nav.comparison': 'Comparison',
     'nav.howItWorks': 'Get Started',
     'nav.faq': 'FAQ',
@@ -334,7 +386,57 @@ const translations = {
     'footer.version': 'Version: 0.2.0 (Obsidian)',
 
     'toast.title': 'Download Started!',
-    'toast.desc': 'Run the installer and confirm Administrator privileges.'
+    'toast.desc': 'Run the installer and confirm Administrator privileges.',
+
+    'yr.tag': '2026 RECAP • ZAPRET LITE WRAPPED',
+    'yr.title': 'Zapret Lite through <span class="silver-gradient">2026</span>',
+    'yr.subtitle': 'From the very first v0.1.1 build in July to Obsidian Edition — real GitHub stats, download chart, and full release timeline.',
+    'yr.openStoryBtn': 'Watch Story Recap',
+    'yr.kpiDownloads': 'Total downloads',
+    'yr.kpiDownloadsSub': 'GitHub Releases • Live',
+    'yr.kpiPeak': 'Peak release v0.2.0',
+    'yr.kpiPeakSub': 'Top build of the year',
+    'yr.kpiReleases': 'Releases in 2026',
+    'yr.kpiLines': 'Lines of code',
+    'yr.chartTitle': '2026 Download Chart',
+    'yr.chartSubtitle': 'Peak dev month — July • Top build — v0.2.0',
+    'yr.chartMonths': 'By month',
+    'yr.chartVersions': 'By version',
+    'yr.chartFootnote': 'Synced live from the GitHub Releases API.',
+    'yr.devlogTitle': '2026 Monthly Devlog',
+    'yr.devlogSubtitle': 'Select a month to inspect release highlights',
+    'yr.mJul': 'July',
+    'yr.mAug': 'August',
+    'yr.mOct': 'October',
+    'yr.mNov': 'November',
+    'yr.mDec': 'December',
+    'yr.s1Kicker': 'THE BEGINNING',
+    'yr.s1Title': 'First release v0.1.1',
+    'yr.s1Text': 'The day the very first Zapret Lite build shipped with auto-updates. 163 days of steady iteration since launch.',
+    'yr.s1Chip': '163 days live • 6 months of growth',
+    'yr.s2Kicker': 'YEAR IN NUMBERS',
+    'yr.s2Title': 'downloads on GitHub Releases',
+    'yr.s2Releases': 'releases',
+    'yr.s2Lines': 'lines of code',
+    'yr.s2Text': 'No ads and no hidden telemetry — built with Rust, Tauri v2, and clean JS.',
+    'yr.s3Kicker': 'TOP MILESTONES',
+    'yr.s3Title': 'Hit of the year — 16 downloads',
+    'yr.s3Text': 'July was the most active month with 6 releases and 35 downloads. November’s Obsidian Edition became the top release.',
+    'yr.s3Chip': 'July: 6 releases • Nov: top build',
+    'yr.s4Kicker': '2026 EVOLUTION',
+    'yr.s4Title': '4 major breakthroughs',
+    'yr.s4Item1': 'WinDivert core & Auto-Updates (July)',
+    'yr.s4Item2': 'Game filter & Log terminal (July–Aug)',
+    'yr.s4Item3': 'Telegram MTProto WSS & Website (Oct)',
+    'yr.s4Item4': 'Obsidian Monochrome, 5 themes & 3D WebGL (Nov)',
+    'yr.s5Kicker': 'ON TO 2027',
+    'yr.s5Title': 'Thank you for being here',
+    'yr.s5Text': 'Next up: Open JS API with built-in Wiki, a Telegram tunnel patch, and the Frosted Glass background.',
+    'yr.s5Download': 'Download v0.2.0',
+    'yr.s5Close': 'Close',
+    'yr.cdTitle': 'COUNTDOWN TO 2027',
+    'yr.cdHappyTitle': 'Happy New Year 2027!',
+    'yr.cdHappySub': 'Thank you for spending 2026 with Zapret Lite — v0.2.1 and big updates are ahead.'
   }
 };
 
@@ -351,8 +453,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initAppMockup();
   initHeroCanvas();
+  initBentoTesseract();
   initScrollReveal();
   initGitHubReleaseSync();
+  initYearReview();
 });
 
 
@@ -419,6 +523,14 @@ function applyLanguage(lang, animate = false) {
 
     if (liveReleaseState) {
       applyLiveReleaseText();
+    }
+
+    if (typeof refreshYearReviewLocale === 'function') {
+      refreshYearReviewLocale(false);
+    }
+
+    if (typeof syncSnowToggleA11y === 'function') {
+      syncSnowToggleA11y();
     }
   };
 
@@ -489,6 +601,7 @@ async function initGitHubReleaseSync() {
 
     liveReleaseState = { tag, cleanVer, exeUrl, exeSizeMb, totalDownloads };
     applyLiveReleaseText();
+    updateYearReviewFromGitHub(releases);
   } catch {
     clearTimeout(timeoutId);
     // Фоллбэк значения уже заданы в HTML для v0.2.0
@@ -661,20 +774,85 @@ function initAppMockup() {
 }
 
 /**
- * 4. Невесомый монохромный фон звёздной пыли
+ * 4. Невесомый монохромный снегопад на фоне (только в Winter Mode) + пауза
  */
-function initHeroCanvas() {
-  const canvas = document.getElementById('hero-bg-canvas');
-  if (!canvas) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+let snowPaused = false;
 
+function syncSnowToggleA11y() {
+  const btn = document.getElementById('snow-toggle-btn');
+  if (!btn) return;
+  const isRu = currentLang === 'ru';
+  const label = snowPaused
+    ? (isRu ? 'Включить снег' : 'Resume snow')
+    : (isRu ? 'Выключить снег' : 'Pause snow');
+  const textEl = document.getElementById('snow-toggle-text');
+  if (textEl) {
+    textEl.textContent = isRu ? 'Снег' : 'Snow';
+  }
+  btn.classList.toggle('is-paused', snowPaused);
+  btn.setAttribute('aria-pressed', snowPaused ? 'true' : 'false');
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('title', label);
+}
+
+function initHeroCanvas() {
+  if (!window.WINTER_ACTIVE) return;
+  const canvas = document.getElementById('hero-bg-canvas');
+  const toggleBtn = document.getElementById('snow-toggle-btn');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  try {
+    snowPaused = localStorage.getItem('zapret_snow_paused') === '1';
+  } catch (_) {
+    snowPaused = false;
+  }
+  if (reducedMotion) snowPaused = true;
+
+  document.documentElement.classList.toggle('snow-paused', snowPaused);
+  syncSnowToggleA11y();
+
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
   let width = 0;
   let height = 0;
   let rafId = null;
-  let stars = [];
+  let particles = [];
+  let time = 0;
+
+  function createParticle(randomY) {
+    const roll = Math.random();
+    const layer = roll < 0.55 ? 0 : roll < 0.87 ? 1 : 2;
+    const r = layer === 0
+      ? Math.random() * 0.9 + 0.55
+      : layer === 1
+        ? Math.random() * 1.1 + 1.25
+        : Math.random() * 1.6 + 2.25;
+    const vy = layer === 0
+      ? Math.random() * 0.25 + 0.25
+      : layer === 1
+        ? Math.random() * 0.3 + 0.45
+        : Math.random() * 0.32 + 0.65;
+    const a = layer === 0
+      ? Math.random() * 0.28 + 0.18
+      : layer === 1
+        ? Math.random() * 0.32 + 0.32
+        : Math.random() * 0.26 + 0.42;
+
+    return {
+      x: Math.random() * width,
+      y: randomY ? Math.random() * height : -10 - Math.random() * 20,
+      r,
+      a,
+      vy,
+      layer,
+      baseWind: (Math.random() - 0.35) * 0.12,
+      swayAmp: 0.15 + layer * 0.16 + Math.random() * 0.18,
+      swayFreq: 0.008 + Math.random() * 0.01,
+      phase: Math.random() * Math.PI * 2
+    };
+  }
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -684,49 +862,330 @@ function initHeroCanvas() {
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.min(64, Math.max(24, Math.floor((width * height) / 28000)));
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 1.2 + 0.35,
-      a: Math.random() * 0.45 + 0.1,
-      vy: -(Math.random() * 0.16 + 0.04),
-      vx: (Math.random() - 0.5) * 0.08
-    }));
+    const count = Math.min(96, Math.max(55, Math.floor((width * height) / 18500)));
+    particles = Array.from({ length: count }, () => createParticle(true));
+  }
+
+  function stopLoop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
   }
 
   function frame() {
-    ctx.clearRect(0, 0, width, height);
-    for (const s of stars) {
-      s.x += s.vx;
-      s.y += s.vy;
-      if (s.y < -4) {
-        s.y = height + 4;
-        s.x = Math.random() * width;
-      }
-      if (s.x < -4) s.x = width + 4;
-      if (s.x > width + 4) s.x = -4;
-
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${s.a})`;
-      ctx.fill();
+    if (snowPaused || document.hidden) {
+      rafId = null;
+      return;
     }
+    ctx.clearRect(0, 0, width, height);
+    time += 1;
+
+    for (const p of particles) {
+      p.x += p.baseWind + Math.sin(time * p.swayFreq + p.phase) * p.swayAmp;
+      p.y += p.vy;
+
+      if (p.y > height + 10) {
+        p.y = -10;
+        p.x = Math.random() * width;
+      }
+      if (p.x < -10) p.x = width + 10;
+      if (p.x > width + 10) p.x = -10;
+
+      if (p.r > 1.8) {
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 1.45);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${p.a})`);
+        grad.addColorStop(0.5, `rgba(220, 232, 250, ${p.a * 0.35})`);
+        grad.addColorStop(1, 'rgba(220, 232, 250, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(244, 248, 255, ${p.a})`;
+        ctx.fill();
+      }
+    }
+
     rafId = requestAnimationFrame(frame);
   }
 
-  resize();
-  frame();
+  function startLoop() {
+    if (snowPaused || document.hidden || rafId) return;
+    if (width === 0 || height === 0) resize();
+    frame();
+  }
 
-  window.addEventListener('resize', resize, { passive: true });
+  if (toggleBtn) {
+    if (reducedMotion) {
+      toggleBtn.disabled = true;
+      toggleBtn.style.opacity = '0.45';
+      toggleBtn.style.cursor = 'default';
+    } else {
+      toggleBtn.addEventListener('click', () => {
+        snowPaused = !snowPaused;
+        try {
+          localStorage.setItem('zapret_snow_paused', snowPaused ? '1' : '0');
+        } catch (_) {}
+        document.documentElement.classList.toggle('snow-paused', snowPaused);
+        syncSnowToggleA11y();
+        if (snowPaused) {
+          stopLoop();
+          ctx.clearRect(0, 0, width, height);
+        } else {
+          startLoop();
+        }
+      });
+    }
+  }
+
+  if (!reducedMotion) {
+    resize();
+    if (!snowPaused) startLoop();
+
+    window.addEventListener('resize', () => {
+      resize();
+      if (snowPaused) ctx.clearRect(0, 0, width, height);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (!snowPaused) {
+        startLoop();
+      }
+    });
+  }
+}
+
+/**
+ * 4b. Интерактивный 4D-тессеракт в Bento-карточке «Живые 3D-фоны»
+ */
+function initBentoTesseract() {
+  const canvas = document.getElementById('bento-tesseract-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const card = canvas.closest('.bento-card') || canvas;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 16 вершин гиперкуба в 4D (±1, ±1, ±1, ±1)
+  const vertices4D = [];
+  for (let i = 0; i < 16; i++) {
+    vertices4D.push([
+      (i & 1) ? 1 : -1,
+      (i & 2) ? 1 : -1,
+      (i & 4) ? 1 : -1,
+      (i & 8) ? 1 : -1
+    ]);
+  }
+
+  // 32 ребра (соединяем вершины с расстоянием Хэмминга = 1)
+  const edges = [];
+  for (let i = 0; i < 16; i++) {
+    for (let j = i + 1; j < 16; j++) {
+      const diff = i ^ j;
+      if (diff && (diff & (diff - 1)) === 0) {
+        edges.push([i, j]);
+      }
+    }
+  }
+
+  let cssW = 220;
+  let cssH = 148;
+  let rafId = null;
+  let isVisible = true;
+  let angle = 0.4;
+  let targetTiltX = 0;
+  let targetTiltY = 0;
+  let tiltX = 0;
+  let tiltY = 0;
+  let hoverTarget = 0;
+  let hoverBoost = 0;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    cssW = Math.max(120, Math.round(rect.width || 220));
+    cssH = Math.max(110, Math.round(rect.height || 148));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(cssW * dpr);
+    canvas.height = Math.floor(cssH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function renderFrame() {
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    // Плавная инерция наклона за курсором
+    tiltX += (targetTiltX - tiltX) * 0.08;
+    tiltY += (targetTiltY - tiltY) * 0.08;
+    hoverBoost += (hoverTarget - hoverBoost) * 0.08;
+
+    const cx = cssW / 2;
+    const cy = cssH / 2 - 4;
+    const scale = Math.min(cssW, cssH) * 0.56;
+
+    // Деликатное ядро свечения
+    const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, scale * 1.15);
+    coreGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.08 + hoverBoost * 0.07).toFixed(3)})`);
+    coreGrad.addColorStop(0.5, `rgba(210, 224, 244, ${(0.025 + hoverBoost * 0.025).toFixed(3)})`);
+    coreGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = coreGrad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, scale * 1.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    const aXW = angle * 0.85 + tiltY * 0.45;
+    const aZW = angle * 0.52;
+    const aXY = angle * 0.28 + tiltX * 0.55;
+    const aXZ = angle * 0.46 + tiltX * 0.9;
+    const aYZ = 0.42 + tiltY * 0.8;
+
+    const cosXW = Math.cos(aXW), sinXW = Math.sin(aXW);
+    const cosZW = Math.cos(aZW), sinZW = Math.sin(aZW);
+    const cosXY = Math.cos(aXY), sinXY = Math.sin(aXY);
+    const cosXZ = Math.cos(aXZ), sinXZ = Math.sin(aXZ);
+    const cosYZ = Math.cos(aYZ), sinYZ = Math.sin(aYZ);
+
+    const projected = vertices4D.map(v => {
+      let x = v[0], y = v[1], z = v[2], w = v[3];
+
+      // 4D вращение в плоскостях XW и ZW
+      let nx = x * cosXW - w * sinXW;
+      let nw = x * sinXW + w * cosXW;
+      x = nx; w = nw;
+
+      let nz = z * cosZW - w * sinZW;
+      nw = z * sinZW + w * cosZW;
+      z = nz; w = nw;
+
+      // Проекция 4D -> 3D
+      const wDist = 2.75;
+      const p4 = 1 / (wDist - w);
+      x *= p4; y *= p4; z *= p4;
+
+      // 3D вращения
+      nx = x * cosXY - y * sinXY;
+      let ny = x * sinXY + y * cosXY;
+      x = nx; y = ny;
+
+      nx = x * cosXZ - z * sinXZ;
+      nz = x * sinXZ + z * cosXZ;
+      x = nx; z = nz;
+
+      ny = y * cosYZ - z * sinYZ;
+      nz = y * sinYZ + z * cosYZ;
+      y = ny; z = nz;
+
+      // Проекция 3D -> 2D
+      const zDist = 1.95;
+      const p3 = zDist / (zDist - z);
+      return {
+        x: cx + x * p3 * scale,
+        y: cy + y * p3 * scale,
+        z,
+        p4
+      };
+    });
+
+    // Сортируем рёбра от дальних к ближним для чистой глубины
+    const sortedEdges = edges.map(([i, j]) => ({
+      a: projected[i],
+      b: projected[j],
+      depth: (projected[i].z + projected[j].z) * 0.5
+    })).sort((e1, e2) => e1.depth - e2.depth);
+
+    ctx.lineCap = 'round';
+    for (const e of sortedEdges) {
+      const norm = Math.max(0, Math.min(1, (e.depth + 0.6) / 1.2));
+      const alpha = 0.14 + norm * (0.58 + hoverBoost * 0.24);
+      ctx.strokeStyle = `rgba(244, 248, 255, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = 0.8 + norm * 1.05;
+      ctx.beginPath();
+      ctx.moveTo(e.a.x, e.a.y);
+      ctx.lineTo(e.b.x, e.b.y);
+      ctx.stroke();
+    }
+
+    // Светящиеся вершины
+    for (const p of projected) {
+      const norm = Math.max(0, Math.min(1, (p.z + 0.6) / 1.2));
+      const r = 1.05 + norm * (1.35 + hoverBoost * 0.35);
+      const alpha = 0.28 + norm * (0.64 + hoverBoost * 0.16);
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function loop() {
+    if (!isVisible || document.hidden || reducedMotion) {
+      rafId = null;
+      return;
+    }
+    angle += 0.0085 + hoverBoost * 0.005;
+    renderFrame();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (reducedMotion || !isVisible || document.hidden || rafId) return;
+    rafId = requestAnimationFrame(loop);
+  }
+
+  resize();
+  renderFrame();
+
+  if (reducedMotion) return;
+
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer) {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      targetTiltX = ((e.clientX - rect.left) / rect.width - 0.5) * 1.5;
+      targetTiltY = ((e.clientY - rect.top) / rect.height - 0.5) * 1.2;
+      hoverTarget = 1;
+    });
+    card.addEventListener('mouseleave', () => {
+      targetTiltX = 0;
+      targetTiltY = 0;
+      hoverTarget = 0;
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    resize();
+    renderFrame();
+  }, { passive: true });
+
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
-    } else if (!document.hidden && !rafId) {
-      frame();
+    } else if (!document.hidden) {
+      start();
     }
   });
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      isVisible = entries.some(e => e.isIntersecting);
+      if (isVisible) {
+        resize();
+        start();
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }, { threshold: 0.05 });
+    obs.observe(canvas);
+  } else {
+    start();
+  }
 }
 
 /**
@@ -864,5 +1323,642 @@ function initSmoothScroll() {
       const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
       window.scrollTo({ top, behavior: 'smooth' });
     });
+  });
+}
+
+// ============================================================================
+// --- 11. ИТОГИ 2026 ГОДА (ZAPRET LITE WRAPPED — ТОЛЬКО В WINTER MODE) ---
+// ============================================================================
+
+const yearReviewData = {
+  totalDownloads: 74,
+  totalReleases: 10,
+  peakTag: 'v0.2.0',
+  peakDownloads: 16,
+  months: [
+    { key: 'jul', monthNum: 7, shortRu: 'Июл', shortEn: 'Jul', fullRu: 'Июль', fullEn: 'July', count: 35, releases: 6 },
+    { key: 'aug', monthNum: 8, shortRu: 'Авг', shortEn: 'Aug', fullRu: 'Август', fullEn: 'August', count: 8, releases: 1 },
+    { key: 'sep', monthNum: 9, shortRu: 'Сен', shortEn: 'Sep', fullRu: 'Сентябрь', fullEn: 'September', count: 0, releases: 0 },
+    { key: 'oct', monthNum: 10, shortRu: 'Окт', shortEn: 'Oct', fullRu: 'Октябрь', fullEn: 'October', count: 15, releases: 2 },
+    { key: 'nov', monthNum: 11, shortRu: 'Ноя', shortEn: 'Nov', fullRu: 'Ноябрь', fullEn: 'November', count: 16, releases: 1 },
+    { key: 'dec', monthNum: 12, shortRu: 'Дек', shortEn: 'Dec', fullRu: 'Декабрь', fullEn: 'December', count: 0, releases: 0 }
+  ],
+  versions: [
+    { tag: 'v0.1.1', count: 6, date: '14.07' },
+    { tag: 'v0.1.2', count: 5, date: '14.07' },
+    { tag: 'v0.1.3', count: 7, date: '15.07' },
+    { tag: 'v0.1.4', count: 4, date: '20.07' },
+    { tag: 'v0.1.5', count: 5, date: '21.07' },
+    { tag: 'v0.1.6', count: 8, date: '31.07' },
+    { tag: 'v0.1.7', count: 8, date: '07.08' },
+    { tag: 'v0.1.8', count: 8, date: '11.10' },
+    { tag: 'v0.1.9', count: 7, date: '14.10' },
+    { tag: 'v0.2.0', count: 16, date: '21.11' }
+  ],
+  devlog: {
+    jul: {
+      badgeRu: '6 релизов',
+      badgeEn: '6 releases',
+      titleRu: 'Старт проекта и 6 релизов за 18 дней',
+      titleEn: 'Project Launch & 6 Builds in 18 Days',
+      versions: ['v0.1.1', 'v0.1.2', 'v0.1.3', 'v0.1.4', 'v0.1.5', 'v0.1.6'],
+      downloads: 35,
+      itemsRu: [
+        '14 июля вышел первый релиз v0.1.1 с поддержкой автообновления.',
+        'Добавлены пользовательское соглашение, игровой режим и авто-исправление ошибок.',
+        'Появился отдельный терминал логов и глобальный ребрендинг Zapret Lite.',
+        'Исправлена работа IPSet, улучшена стабильность игрового фильтра.'
+      ],
+      itemsEn: [
+        'Shipped the first v0.1.1 build with auto-updates on July 14.',
+        'Added Terms of Service, Game Mode, and one-click error auto-fix.',
+        'Introduced dedicated log terminal and full Zapret Lite rebrand.',
+        'Fixed IPSet handling and stabilized gaming traffic filtering.'
+      ]
+    },
+    aug: {
+      badgeRu: '1 релиз',
+      badgeEn: '1 release',
+      titleRu: 'Стабилизация IPSet и полировка',
+      titleEn: 'IPSet Stability & Core Polish',
+      versions: ['v0.1.7'],
+      downloads: 8,
+      itemsRu: [
+        'Дополнительные исправления списков IPSet и сетевых правил.',
+        'Визуальные и технические улучшения интерфейса и стабильности.',
+        'Подготовка архитектурного задела к осеннему глобальному апдейту.'
+      ],
+      itemsEn: [
+        'Further IPSet list fixes and network routing stability improvements.',
+        'Visual refinements and reliability upgrades across the UI.',
+        'Laid the architectural foundation for the autumn major release.'
+      ]
+    },
+    oct: {
+      badgeRu: '2 релиза',
+      badgeEn: '2 releases',
+      titleRu: 'Глобальный апдейт и обход Telegram',
+      titleEn: 'Major Update & Telegram Bypass',
+      versions: ['v0.1.8', 'v0.1.9'],
+      downloads: 15,
+      itemsRu: [
+        'Релиз v0.1.8 — крупное структурное обновление приложения.',
+        'В v0.1.9 добавлен обход замедления Telegram (MTProto over WSS).',
+        'Заметное визуальное обновление и запуск первого веб-сайта.'
+      ],
+      itemsEn: [
+        'Shipped v0.1.8 — a major structural overhaul of the client.',
+        'Added Telegram throttling bypass (MTProto over WSS) in v0.1.9.',
+        'Visual refresh and launch of the first official website.'
+      ]
+    },
+    nov: {
+      badgeRu: 'Топ-релиз',
+      badgeEn: 'Top release',
+      titleRu: 'Obsidian Edition и 3D WebGL-фоны',
+      titleEn: 'Obsidian Edition & 3D WebGL Shaders',
+      versions: ['v0.2.0'],
+      downloads: 16,
+      itemsRu: [
+        'Полный редизайн в чёрно-белом стеклянном стиле Obsidian Monochrome и 5 тем.',
+        'Добавлены живые GPU-фоны: «Тессеракт 3D», «Чёрная дыра 3D» и «Звёздная пыль».',
+        'Режим чистого фона Zen Mode, 3D Tilt FX и мульти-пинг сервисов.',
+        'Абсолютный рекорд года по скачиваниям одной версии.'
+      ],
+      itemsEn: [
+        'Full Obsidian Monochrome frosted glass redesign with 5 selectable themes.',
+        'Added GPU-accelerated WebGL shaders: Tesseract 3D, Black Hole 3D & Stardust.',
+        'Introduced Zen Mode, 3D Tilt FX, and live multi-service ping HUD.',
+        'Set the single-release download record for the entire year.'
+      ]
+    },
+    dec: {
+      badgeRu: 'В работе',
+      badgeEn: 'In progress',
+      titleRu: 'Новый сайт на GitHub Pages и v0.2.1',
+      titleEn: 'New GitHub Pages Site & v0.2.1 Prep',
+      versions: ['Web 2.0', 'v0.2.1'],
+      downloads: 0,
+      itemsRu: [
+        'Перенос zapretlite.top на GitHub Pages в стиле Apple Obsidian Monochrome.',
+        'Добавлена страница техработ и сезонный режим Winter Obsidian.',
+        'В разработке: открытое JS API со встроенной Вики и патч Telegram-туннеля.'
+      ],
+      itemsEn: [
+        'Migrated zapretlite.top to GitHub Pages with Apple Obsidian design.',
+        'Built dedicated maintenance mode and seasonal Winter Obsidian theme.',
+        'In development: Open JS API with built-in Wiki and Telegram tunnel patch.'
+      ]
+    }
+  }
+};
+
+let yrChartMode = 'months';
+let yrActiveMonth = 'jul';
+let yrSelectedBarKey = null;
+let yrStoryIndex = 0;
+let yrStoryTimer = null;
+let yrStoryOpen = false;
+let yrCountersDone = false;
+
+function formatNumSpace(val) {
+  return Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+
+function updateYearReviewFromGitHub(releases) {
+  if (!Array.isArray(releases) || releases.length === 0) return;
+
+  const rel2026 = releases.filter(r => {
+    const dt = new Date(r.published_at || r.created_at || '');
+    return !Number.isNaN(dt.getTime()) && dt.getFullYear() === 2026;
+  });
+  if (rel2026.length === 0) return;
+
+  let total = 0;
+  let peakCount = -1;
+  let peakTag = 'v0.2.0';
+  const monthTotals = { 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0 };
+  const monthRelCounts = { 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0 };
+
+  const versions = rel2026
+    .slice()
+    .sort((a, b) => new Date(a.published_at) - new Date(b.published_at))
+    .map(r => {
+      let dl = 0;
+      if (Array.isArray(r.assets)) {
+        for (const a of r.assets) dl += Number(a.download_count || 0);
+      }
+      total += dl;
+      if (dl >= peakCount) {
+        peakCount = dl;
+        peakTag = r.tag_name || peakTag;
+      }
+      const d = new Date(r.published_at);
+      const m = d.getMonth() + 1;
+      if (monthTotals[m] !== undefined) {
+        monthTotals[m] += dl;
+        monthRelCounts[m] += 1;
+      }
+      const day = String(d.getDate()).padStart(2, '0');
+      const mo = String(m).padStart(2, '0');
+      return { tag: r.tag_name || 'build', count: dl, date: `${day}.${mo}` };
+    });
+
+  yearReviewData.totalDownloads = total;
+  yearReviewData.totalReleases = rel2026.length;
+  yearReviewData.peakTag = peakTag;
+  yearReviewData.peakDownloads = Math.max(0, peakCount);
+  yearReviewData.versions = versions;
+  yearReviewData.months.forEach(entry => {
+    entry.count = monthTotals[entry.monthNum] || 0;
+    entry.releases = monthRelCounts[entry.monthNum] || 0;
+  });
+
+  // Обновляем KPI и сторис
+  const dlEl = document.getElementById('yr-kpi-downloads');
+  const peakEl = document.getElementById('yr-kpi-peak');
+  const relEl = document.getElementById('yr-kpi-releases');
+  const relSub = document.getElementById('yr-kpi-releases-sub');
+  if (dlEl) {
+    dlEl.setAttribute('data-count-target', String(total));
+    if (yrCountersDone) dlEl.textContent = formatNumSpace(total);
+  }
+  if (peakEl) {
+    peakEl.setAttribute('data-count-target', String(yearReviewData.peakDownloads));
+    if (yrCountersDone) peakEl.textContent = formatNumSpace(yearReviewData.peakDownloads);
+  }
+  if (relEl) {
+    relEl.setAttribute('data-count-target', String(rel2026.length));
+    if (yrCountersDone) relEl.textContent = formatNumSpace(rel2026.length);
+  }
+  if (relSub && versions.length > 0) {
+    relSub.textContent = `${versions[0].tag} → ${versions[versions.length - 1].tag}`;
+  }
+
+  refreshYearReviewLocale();
+}
+
+function getInsightText(item) {
+  const isRu = currentLang === 'ru';
+  if (yrChartMode === 'months') {
+    const name = isRu ? item.fullRu : item.fullEn;
+    if (item.releases === 0) {
+      return isRu
+        ? `${name}: без релизов (подготовка)`
+        : `${name}: no releases (prep)`;
+    }
+    return isRu
+      ? `${name}: ${item.count} скачиваний • ${item.releases} ${item.releases === 1 ? 'релиз' : item.releases < 5 ? 'релиза' : 'релизов'}`
+      : `${name}: ${item.count} downloads • ${item.releases} ${item.releases === 1 ? 'release' : 'releases'}`;
+  }
+  const isPeak = item.count === yearReviewData.peakDownloads && item.count > 0;
+  return isRu
+    ? `${item.tag} (${item.date}): ${item.count} скачиваний${isPeak ? ' — хит года' : ''}`
+    : `${item.tag} (${item.date}): ${item.count} downloads${isPeak ? ' — top release' : ''}`;
+}
+
+function renderYearChart() {
+  const barsContainer = document.getElementById('yr-chart-bars');
+  const insightEl = document.getElementById('yr-chart-insight');
+  if (!barsContainer) return;
+
+  const isRu = currentLang === 'ru';
+  const items = yrChartMode === 'months' ? yearReviewData.months : yearReviewData.versions;
+  const maxVal = Math.max(1, ...items.map(i => i.count));
+  const peakItem = items.reduce((best, cur) => (cur.count > best.count ? cur : best), items[0]);
+  const peakKey = yrChartMode === 'months' ? peakItem.key : peakItem.tag;
+
+  if (!yrSelectedBarKey || !items.some(i => (yrChartMode === 'months' ? i.key : i.tag) === yrSelectedBarKey)) {
+    yrSelectedBarKey = peakKey;
+  }
+
+  barsContainer.innerHTML = '';
+  const fills = [];
+
+  items.forEach((item, idx) => {
+    const itemKey = yrChartMode === 'months' ? item.key : item.tag;
+    const label = yrChartMode === 'months' ? (isRu ? item.shortRu : item.shortEn) : item.tag;
+    const pct = item.count > 0 ? Math.max(10, Math.round((item.count / maxVal) * 100)) : 4;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'yr-bar-col';
+    if (itemKey === peakKey && item.count > 0) btn.classList.add('is-peak');
+    if (itemKey === yrSelectedBarKey) btn.classList.add('is-selected');
+    if (item.count === 0) btn.classList.add('is-zero');
+
+    btn.innerHTML = `
+      <span class="yr-bar-count">${item.count}</span>
+      <span class="yr-bar-track"><span class="yr-bar-fill"></span></span>
+      <span class="yr-bar-label lang-anim">${label}</span>
+    `;
+
+    const select = () => {
+      yrSelectedBarKey = itemKey;
+      barsContainer.querySelectorAll('.yr-bar-col').forEach(c => c.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+      if (insightEl) insightEl.textContent = getInsightText(item);
+    };
+
+    btn.addEventListener('mouseenter', select);
+    btn.addEventListener('focus', select);
+    btn.addEventListener('click', select);
+
+    barsContainer.appendChild(btn);
+    const fill = btn.querySelector('.yr-bar-fill');
+    fills.push({ fill, pct, delay: idx * 45 });
+  });
+
+  const activeItem = items.find(i => (yrChartMode === 'months' ? i.key : i.tag) === yrSelectedBarKey) || peakItem;
+  if (insightEl && activeItem) {
+    insightEl.textContent = getInsightText(activeItem);
+  }
+
+  requestAnimationFrame(() => {
+    fills.forEach(({ fill, pct, delay }) => {
+      setTimeout(() => {
+        if (fill) fill.style.height = `${pct}%`;
+      }, delay);
+    });
+  });
+}
+
+function renderYearDevlog(monthKey, animate = true) {
+  const stage = document.getElementById('yr-devlog-stage');
+  const badge = document.getElementById('yr-month-badge');
+  const entry = yearReviewData.devlog[monthKey];
+  if (!stage || !entry) return;
+
+  const isRu = currentLang === 'ru';
+  const liveMonth = yearReviewData.months.find(m => m.key === monthKey);
+  const dlCount = liveMonth ? liveMonth.count : entry.downloads;
+
+  const apply = () => {
+    if (badge) badge.textContent = isRu ? entry.badgeRu : entry.badgeEn;
+    const title = isRu ? entry.titleRu : entry.titleEn;
+    const bullets = (isRu ? entry.itemsRu : entry.itemsEn).map(t => `<li>${t}</li>`).join('');
+    const verChips = entry.versions.map(v => `<span class="yr-ver-chip">${v}</span>`).join('');
+    const dlChip = dlCount > 0
+      ? `<span class="yr-ver-chip chip-dl">${dlCount} ${isRu ? 'скач.' : 'dl'}</span>`
+      : '';
+
+    stage.innerHTML = `
+      <div class="yr-devlog-head">
+        <h4 class="yr-devlog-title">${title}</h4>
+        <div class="yr-devlog-tags">${verChips}${dlChip}</div>
+      </div>
+      <ul class="yr-devlog-list">${bullets}</ul>
+    `;
+  };
+
+  if (!animate) {
+    apply();
+    return;
+  }
+
+  stage.classList.add('is-switching');
+  setTimeout(() => {
+    apply();
+    requestAnimationFrame(() => stage.classList.remove('is-switching'));
+  }, 160);
+}
+
+function refreshYearReviewLocale(rebuildChart = true) {
+  const isRu = currentLang === 'ru';
+  const peakLabel = document.getElementById('yr-kpi-peak-label');
+  if (peakLabel) {
+    peakLabel.textContent = isRu
+      ? `Рекорд версии ${yearReviewData.peakTag}`
+      : `Peak release ${yearReviewData.peakTag}`;
+  }
+
+  const storyTotal = document.getElementById('yr-story-total-dl');
+  const storyRel = document.getElementById('yr-story-releases-num');
+  const storyPeakVer = document.getElementById('yr-story-peak-ver');
+  const storyPeakTitle = document.getElementById('yr-story-peak-title');
+  if (storyTotal) storyTotal.textContent = String(yearReviewData.totalDownloads);
+  if (storyRel) storyRel.textContent = String(yearReviewData.totalReleases);
+  if (storyPeakVer) storyPeakVer.textContent = yearReviewData.peakTag;
+  if (storyPeakTitle) {
+    storyPeakTitle.textContent = isRu
+      ? `Хит года — ${yearReviewData.peakDownloads} скачиваний`
+      : `Hit of the year — ${yearReviewData.peakDownloads} downloads`;
+  }
+
+  const barsContainer = document.getElementById('yr-chart-bars');
+  const insightEl = document.getElementById('yr-chart-insight');
+  const items = yrChartMode === 'months' ? yearReviewData.months : yearReviewData.versions;
+  const cols = barsContainer ? barsContainer.querySelectorAll('.yr-bar-col') : [];
+
+  if (!rebuildChart && cols.length === items.length && cols.length > 0) {
+    items.forEach((item, idx) => {
+      const labelEl = cols[idx].querySelector('.yr-bar-label');
+      if (labelEl) {
+        labelEl.textContent = yrChartMode === 'months'
+          ? (isRu ? item.shortRu : item.shortEn)
+          : item.tag;
+      }
+    });
+    const peakItem = items.reduce((best, cur) => (cur.count > best.count ? cur : best), items[0]);
+    const activeItem = items.find(i => (yrChartMode === 'months' ? i.key : i.tag) === yrSelectedBarKey) || peakItem;
+    if (insightEl && activeItem) {
+      insightEl.textContent = getInsightText(activeItem);
+    }
+  } else {
+    renderYearChart();
+  }
+
+  renderYearDevlog(yrActiveMonth, false);
+  updateYearCountdown(false);
+}
+
+let yrCountdownTimer = null;
+let yrLastSecVal = -1;
+
+function pluralRu(n, one, few, many) {
+  const abs = Math.abs(n) % 100;
+  const last = abs % 10;
+  if (abs > 10 && abs < 20) return many;
+  if (last > 1 && last < 5) return few;
+  if (last === 1) return one;
+  return many;
+}
+
+function updateYearCountdown(pulseSeconds = true) {
+  const card = document.getElementById('yr-countdown-card');
+  const timerGrid = document.getElementById('yr-cd-timer');
+  const celebrate = document.getElementById('yr-cd-celebrate');
+  const daysEl = document.getElementById('yr-cd-days');
+  const hoursEl = document.getElementById('yr-cd-hours');
+  const minsEl = document.getElementById('yr-cd-mins');
+  const secsEl = document.getElementById('yr-cd-secs');
+  const daysLbl = document.getElementById('yr-cd-days-lbl');
+  const hoursLbl = document.getElementById('yr-cd-hours-lbl');
+  const minsLbl = document.getElementById('yr-cd-mins-lbl');
+  const secsLbl = document.getElementById('yr-cd-secs-lbl');
+  const progressLbl = document.getElementById('yr-cd-progress-label');
+  const barFill = document.getElementById('yr-cd-bar-fill');
+  if (!card || !timerGrid || !celebrate) return;
+
+  const now = new Date();
+  const yearStart = new Date(2026, 0, 1, 0, 0, 0).getTime();
+  const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  const diff = target - now.getTime();
+  const isRu = currentLang === 'ru';
+
+  const pct = Math.max(0, Math.min(100, ((now.getTime() - yearStart) / (target - yearStart)) * 100));
+  if (barFill) barFill.style.width = `${pct.toFixed(2)}%`;
+
+  if (diff <= 0) {
+    card.classList.add('is-celebrating');
+    timerGrid.classList.add('hidden');
+    celebrate.classList.remove('hidden');
+    if (progressLbl) progressLbl.textContent = isRu ? '2026 • 100% ✓' : '2026 • 100% ✓';
+    if (yrCountdownTimer) {
+      clearInterval(yrCountdownTimer);
+      yrCountdownTimer = null;
+    }
+    return;
+  }
+
+  const totalSec = Math.floor(diff / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+
+  const pad = n => String(n).padStart(2, '0');
+  if (daysEl) daysEl.textContent = pad(days);
+  if (hoursEl) hoursEl.textContent = pad(hours);
+  if (minsEl) minsEl.textContent = pad(mins);
+  if (secsEl) {
+    secsEl.textContent = pad(secs);
+    if (pulseSeconds && yrLastSecVal !== -1 && yrLastSecVal !== secs) {
+      secsEl.classList.add('tick-pulse');
+      setTimeout(() => secsEl.classList.remove('tick-pulse'), 180);
+    }
+  }
+  yrLastSecVal = secs;
+
+  if (daysLbl) daysLbl.textContent = isRu ? pluralRu(days, 'день', 'дня', 'дней') : (days === 1 ? 'day' : 'days');
+  if (hoursLbl) hoursLbl.textContent = isRu ? pluralRu(hours, 'час', 'часа', 'часов') : (hours === 1 ? 'hour' : 'hours');
+  if (minsLbl) minsLbl.textContent = isRu ? pluralRu(mins, 'минута', 'минуты', 'минут') : (mins === 1 ? 'min' : 'mins');
+  if (secsLbl) secsLbl.textContent = isRu ? pluralRu(secs, 'секунда', 'секунды', 'секунд') : (secs === 1 ? 'sec' : 'secs');
+  if (progressLbl) progressLbl.textContent = `2026 • ${pct.toFixed(1)}%`;
+}
+
+function initYearCountdown() {
+  if (!document.getElementById('yr-countdown-card')) return;
+  updateYearCountdown(false);
+  if (yrCountdownTimer) clearInterval(yrCountdownTimer);
+  yrCountdownTimer = setInterval(() => updateYearCountdown(true), 1000);
+}
+
+function initYearReview() {
+  if (!window.WINTER_ACTIVE) return;
+  const section = document.getElementById('year-review');
+  if (!section) return;
+
+  // Начальный рендер с реальным снимком GitHub 2026
+  refreshYearReviewLocale();
+  initYearCountdown();
+
+  // Анимация счётчиков KPI при появлении в области видимости
+  const runCounters = () => {
+    if (yrCountersDone) return;
+    yrCountersDone = true;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.querySelectorAll('[data-count-target]').forEach(el => {
+      const target = Number(el.getAttribute('data-count-target') || 0);
+      const suffix = el.getAttribute('data-count-suffix') || '';
+      if (reduced || target <= 0) {
+        el.textContent = `${formatNumSpace(target)}${suffix}`;
+        return;
+      }
+      const start = performance.now();
+      const duration = 1100;
+      const tick = now => {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = `${formatNumSpace(target * eased)}${suffix}`;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  };
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        runCounters();
+        renderYearChart();
+        obs.disconnect();
+      }
+    }, { threshold: 0.18 });
+    obs.observe(section);
+  } else {
+    runCounters();
+  }
+
+  // Переключатель режима графика (По месяцам / По версиям)
+  document.querySelectorAll('.yr-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-chart-mode');
+      if (!mode || mode === yrChartMode) return;
+      yrChartMode = mode;
+      yrSelectedBarKey = null;
+      document.querySelectorAll('.yr-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderYearChart();
+    });
+  });
+
+  // Переключение месяцев в девлоге
+  document.querySelectorAll('.yr-month-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const m = pill.getAttribute('data-yr-month');
+      if (!m || m === yrActiveMonth) return;
+      yrActiveMonth = m;
+      document.querySelectorAll('.yr-month-pill').forEach(p => p.classList.toggle('active', p === pill));
+      renderYearDevlog(m, true);
+    });
+  });
+
+  // Полноэкранная модалка сторис
+  const modal = document.getElementById('yr-story-modal');
+  const card = document.getElementById('yr-story-card');
+  const openBtn = document.getElementById('open-yr-story-btn');
+  const closeBtn = document.getElementById('yr-story-close');
+  const doneBtn = document.getElementById('yr-story-done-btn');
+  const backdrop = document.getElementById('yr-story-backdrop');
+  const prevBtn = document.getElementById('yr-story-prev');
+  const nextBtn = document.getElementById('yr-story-next');
+  const counterEl = document.getElementById('yr-story-counter');
+  const slides = modal ? [...modal.querySelectorAll('.yr-slide')] : [];
+  const segs = modal ? [...modal.querySelectorAll('.yr-progress-seg')] : [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!modal || !card || slides.length === 0) return;
+
+  function scheduleAdvance() {
+    if (yrStoryTimer) clearTimeout(yrStoryTimer);
+    if (!yrStoryOpen || reducedMotion || card.classList.contains('is-paused')) return;
+    if (yrStoryIndex >= slides.length - 1) return;
+    yrStoryTimer = setTimeout(() => goToSlide(yrStoryIndex + 1), 6000);
+  }
+
+  function goToSlide(idx) {
+    yrStoryIndex = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === yrStoryIndex));
+    segs.forEach((seg, i) => {
+      seg.classList.remove('active', 'done');
+      if (i < yrStoryIndex) seg.classList.add('done');
+      if (i === yrStoryIndex) {
+        // Форсируем перезапуск CSS-анимации полоски
+        void seg.offsetWidth;
+        seg.classList.add('active');
+      }
+    });
+    if (counterEl) counterEl.textContent = `${yrStoryIndex + 1} / ${slides.length}`;
+    if (prevBtn) prevBtn.disabled = yrStoryIndex === 0;
+    if (nextBtn) nextBtn.disabled = yrStoryIndex === slides.length - 1;
+    scheduleAdvance();
+  }
+
+  function openStory() {
+    refreshYearReviewLocale();
+    yrStoryOpen = true;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    card.classList.remove('is-paused');
+    goToSlide(0);
+  }
+
+  function closeStory() {
+    yrStoryOpen = false;
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+    if (yrStoryTimer) {
+      clearTimeout(yrStoryTimer);
+      yrStoryTimer = null;
+    }
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openStory);
+  if (closeBtn) closeBtn.addEventListener('click', closeStory);
+  if (doneBtn) doneBtn.addEventListener('click', closeStory);
+  if (backdrop) backdrop.addEventListener('click', closeStory);
+  if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(yrStoryIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(yrStoryIndex + 1));
+
+  // Пауза автопереключения при наведении курсора на карточку сторис
+  card.addEventListener('mouseenter', () => {
+    card.classList.add('is-paused');
+    if (yrStoryTimer) clearTimeout(yrStoryTimer);
+  });
+  card.addEventListener('mouseleave', () => {
+    card.classList.remove('is-paused');
+    scheduleAdvance();
+  });
+
+  // Тап по левой/правой половине области слайда для быстрой навигации
+  const slidesWrap = document.getElementById('yr-story-slides');
+  if (slidesWrap) {
+    slidesWrap.addEventListener('click', e => {
+      if (e.target.closest('a, button')) return;
+      const rect = slidesWrap.getBoundingClientRect();
+      if (e.clientX - rect.left < rect.width * 0.38) {
+        goToSlide(yrStoryIndex - 1);
+      } else {
+        goToSlide(yrStoryIndex + 1);
+      }
+    });
+  }
+
+  // Клавиатурное управление (Esc / стрелки)
+  document.addEventListener('keydown', e => {
+    if (!yrStoryOpen) return;
+    if (e.key === 'Escape') closeStory();
+    if (e.key === 'ArrowRight') goToSlide(yrStoryIndex + 1);
+    if (e.key === 'ArrowLeft') goToSlide(yrStoryIndex - 1);
   });
 }
